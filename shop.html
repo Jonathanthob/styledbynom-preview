@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta name="robots" content="noindex, nofollow" />   <!-- client preview: keep it out of search results -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop — StyledBy.Nom</title>
+  <meta name="description" content="Shop pieces styled by Nom: dresses, tops, denim, heritage wear, menswear and rentals. Order on WhatsApp." />
+  <meta name="theme-color" content="#FBF6EE" />
+
+  <!-- Brand kit BRD-SBN-001: Cormorant Garamond (headings) + Jost (body & labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+
+  <style>
+    /* =========================================================
+       1. BRAND TOKENS (from BRD-SBN-001, page 7 "Web colour tokens")
+       ========================================================= */
+    :root {
+      --sbn-rose-gold: #B76E79;   /* signature: wordmark, accents, large headlines only */
+      --sbn-rose-deep: #8C4A55;   /* action: buttons, links, small coloured text */
+      --sbn-blush: #E8C9C1;       /* soft tint: highlights, cards, photo backdrops */
+      --sbn-creme: #FBF6EE;       /* base: backgrounds */
+      --sbn-champagne: #F1E6D6;   /* surface: panels, quiet sections */
+      --sbn-espresso: #3A2A2C;    /* ink: body text, dark sections */
+
+      --ink-soft: #6B5A5C;        /* secondary text on creme (espresso, lighter) */
+      --line: rgba(58, 42, 44, 0.14);
+      --rose-sweep: linear-gradient(100deg, #9A5A63 0%, #B76E79 50%, #E3B4AE 100%); /* metallic: hero moments only */
+
+      --font-head: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Jost", system-ui, sans-serif;
+
+      --radius-pill: 999px;
+      --radius-card: 14px;
+      --arch: 999px 999px 14px 14px;   /* arch photo frame */
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --wrap: min(1240px, 100% - 48px);
+    }
+
+    /* =========================================================
+       2. BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--sbn-creme); color: var(--sbn-espresso);
+      font: 300 17px/28px var(--font-body);   /* Body: Jost Light 17/28 */
+      -webkit-font-smoothing: antialiased;
+    }
+    body.no-scroll { overflow: hidden; }
+    a { color: var(--sbn-rose-deep); text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; padding: 0; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--sbn-rose-deep); outline-offset: 3px; border-radius: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .wrap { width: var(--wrap); margin: 0 auto; }
+
+    /* Label: Jost Medium 12/16, +15% tracking, capitals */
+    .label { font: 500 12px/16px var(--font-body); letter-spacing: 0.15em; text-transform: uppercase; }
+
+    /* Buttons: Rose Gold Deep, never flat Rose Gold (contrast) */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      height: 48px; padding: 0 26px; border-radius: var(--radius-pill);
+      font: 500 12px/1 var(--font-body); letter-spacing: 0.15em; text-transform: uppercase; white-space: nowrap;
+      transition: background-color .25s var(--ease), color .25s, border-color .25s, transform .25s var(--ease);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn--primary { background: var(--sbn-rose-deep); color: var(--sbn-creme); }
+    .btn--primary:hover { background: #743B45; }
+    .btn--ghost { border: 1px solid var(--sbn-rose-deep); color: var(--sbn-rose-deep); }
+    .btn--ghost:hover { background: var(--sbn-rose-deep); color: var(--sbn-creme); }
+    .btn--block { width: 100%; }
+
+    /* =========================================================
+       3. HEADER
+       ========================================================= */
+
+    /* =========================================================
+       4. WELCOME — calm and simple: one headline, one line, two actions,
+          then a lineup of arch photos that fills the rest of the screen
+       ========================================================= */
+    :root { --font-display: "General Sans", "Inter", system-ui, sans-serif; --ink-quiet: #8A7A7C; }
+    .eyebrow { color: var(--sbn-rose-deep); margin: 0 0 18px; }
+    .rise { animation: rise 1s var(--ease) both; animation-delay: calc(var(--d, 0) * 100ms + 60ms); }
+
+    .hero-s {
+      display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+      height: max(480px, calc(100svh - 98px));            /* exactly the first screen below the nav */
+      padding-top: clamp(36px, 7vh, 80px);
+    }
+    .hero-s__eyebrow { margin: 0; font: 600 clamp(17px, 1.5vw, 21px)/1.2 var(--font-display); letter-spacing: -0.01em; color: var(--sbn-rose-deep); }
+    .hero-s__title { margin: 8px 0 0; font: 600 clamp(48px, min(7.2vw, 11vh), 112px)/1.02 var(--font-display); letter-spacing: -0.045em; color: var(--sbn-espresso); }
+    .hero-s__sub { margin: 16px auto 0; max-width: 40ch; padding: 0 24px; font: 400 clamp(18px, 1.6vw, 24px)/1.38 var(--font-display); letter-spacing: -0.01em; color: var(--ink-soft); text-wrap: balance; }
+    .hero-s__ctas { display: flex; align-items: center; justify-content: center; gap: 14px 30px; flex-wrap: wrap; margin-top: 26px; }
+    .pill {
+      display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 24px; border-radius: var(--radius-pill);
+      background: var(--sbn-espresso); color: var(--sbn-creme); font: 500 16px/1 var(--font-display); letter-spacing: -0.005em;
+      transition: background-color .25s, transform .25s var(--ease);
+    }
+    .pill:hover { background: #24191B; transform: translateY(-1px); }
+    .link-more { display: inline-flex; align-items: center; gap: 5px; font: 500 16px/1 var(--font-display); letter-spacing: -0.005em; color: var(--sbn-rose-deep); }
+    .link-more svg { width: 8px; height: 12px; transition: translate .3s var(--ease); }
+    .link-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .link-more:hover svg { translate: 3px 0; }
+
+    /* The lineup: seven arches rising to the centre, standing on the bottom of the screen.
+       Each opens its piece in the shop. On narrow screens the outer ones run off the edges. */
+    .lineup {
+      flex: 1 1 auto; min-height: 240px; max-height: 560px; width: 100%; margin-top: clamp(28px, 5vh, 56px);
+      display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 1vw, 14px);
+    }
+    .lineup__item {
+      position: relative; flex: none; height: calc(var(--h) * 100%); aspect-ratio: 3 / 4; overflow: hidden;
+      border-radius: 999px 999px 0 0; background: var(--sbn-blush);
+      animation: lineup-in 1.1s var(--ease) both; animation-delay: calc(var(--d) * 90ms + 300ms);
+    }
+    .lineup__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+    .lineup__item:hover img, .lineup__item:focus-visible img { transform: scale(1.04); }
+    .lineup__cap {
+      position: absolute; left: 50%; bottom: 14px; translate: -50% 6px; opacity: 0; white-space: nowrap;
+      padding: 8px 14px; border-radius: var(--radius-pill); background: rgba(251,246,238,.82);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      font: 400 13px/1.2 var(--font-display); color: var(--sbn-espresso); transition: opacity .35s, translate .35s var(--ease);
+    }
+    .lineup__cap b { font-weight: 600; margin-right: 4px; }
+    .lineup__cap s { margin-left: 4px; color: var(--ink-quiet); }
+    .lineup__item:hover .lineup__cap, .lineup__item:focus-visible .lineup__cap { opacity: 1; translate: -50% 0; }
+    .lineup__item:focus-visible { outline-offset: -4px; }
+    @keyframes lineup-in { from { opacity: 0; translate: 0 48px; } }
+
+    /* Section headings, two-tone: the name, then a quieter line */
+    .two-tone { margin: 0; font: 600 clamp(28px, 3vw, 44px)/1.12 var(--font-display); letter-spacing: -0.03em; color: var(--sbn-espresso); text-wrap: balance; }
+    .two-tone span { color: var(--ink-quiet); }
+
+    /* Shop by category: a quiet row of small arches */
+    /* Shop by category: a full-width slider of tall photo cards that moves on by itself.
+       It pauses while you point at it or tab through it, when it's off screen, or with the pause button. */
+    .cats { padding: clamp(72px, 9vw, 120px) 0 clamp(16px, 3vw, 32px); }
+    .cats__track {
+      --edge: max(24px, (100% - 1240px) / 2);               /* the first card lines up with the page's left edge */
+      position: relative; display: flex; gap: 18px; margin-top: 34px; padding: 4px var(--edge) 12px;
+      overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge);
+      scrollbar-width: none; overscroll-behavior-x: contain;
+    }
+    .cats__track::-webkit-scrollbar { display: none; }
+    .cat {
+      position: relative; isolation: isolate; flex: 0 0 clamp(240px, min(27vw, 46vh), 420px); aspect-ratio: 4 / 5;   /* sized so heading, cards and dots fit one screen */
+      padding: 0; border: 0; overflow: hidden; border-radius: 28px; background: var(--sbn-blush);
+      color: #fff; text-align: left; cursor: pointer; scroll-snap-align: start;
+    }
+    .cat:focus-visible { outline: 3px solid var(--sbn-creme); outline-offset: -7px; }
+    .cat__img { position: absolute; inset: 0; z-index: -2; }
+    .cat__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+    .cat:hover .cat__img img, .cat:focus-visible .cat__img img { transform: scale(1.05); }
+    .cat::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(36, 26, 28, .78) 0%, rgba(36, 26, 28, .3) 34%, transparent 58%); }
+    .cat__body { position: absolute; left: 24px; right: 20px; bottom: 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+    .cat__name { display: block; font: 600 clamp(22px, 1.9vw, 28px)/1.1 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+    .cat__count { display: block; margin-top: 6px; font: 400 15px/1.3 var(--font-display); word-spacing: .06em; color: rgba(255, 255, 255, .86); }
+    .cat__go { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(251, 246, 238, .22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .3s, color .3s; }
+    .cat__go svg { width: 8px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: translate .3s var(--ease); }
+    .cat:hover .cat__go, .cat:focus-visible .cat__go { background: var(--sbn-creme); color: var(--sbn-espresso); }
+    .cat:hover .cat__go svg { translate: 2px 0; }
+
+    /* Below the slider: one dot per category (the current one stretches and fills as it plays), and pause */
+    .cats__ctl { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 22px; }
+    .cats__dots { display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 999px; background: rgba(58, 42, 44, .07); }
+    .cats__dot { display: grid; place-items: center; height: 32px; padding: 0 6px; border: 0; background: none; cursor: pointer; }
+    .cats__pip { position: relative; display: block; width: 8px; height: 8px; overflow: hidden; border-radius: 999px; background: rgba(58, 42, 44, .3); transition: width .5s var(--ease), background-color .3s; }
+    .cats__dot:hover .cats__pip { background: rgba(58, 42, 44, .55); }
+    .cats__dot[aria-current] .cats__pip { width: 40px; background: rgba(58, 42, 44, .16); }
+    .cats__pip i { position: absolute; inset: 0; border-radius: inherit; background: var(--sbn-espresso); transform-origin: 0 50%; transform: scaleX(0); }
+    .cats__dot[aria-current] .cats__pip i { transform: scaleX(var(--p, 1)); }
+    .cats__play { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(58, 42, 44, .07); color: var(--sbn-espresso); cursor: pointer; transition: background-color .25s; }
+    .cats__play:hover { background: rgba(58, 42, 44, .14); }
+    .cats__play[hidden] { display: none; }
+    .cats__play svg { width: 12px; height: 12px; fill: currentColor; }
+    .cats__play .cp-play, .cats__play[aria-pressed="true"] .cp-pause { display: none; }
+    .cats__play[aria-pressed="true"] .cp-play { display: block; }
+
+    /* scroll reveal (only added by JS, so nothing hides without it) */
+    .js-reveal { opacity: 0; translate: 0 18px; transition: opacity .9s var(--ease), translate .9s var(--ease); transition-delay: var(--rd, 0s); }
+    .js-reveal.is-in { opacity: 1; translate: 0 0; }
+
+    /* the edit (product grid) heading */
+    .shop { scroll-margin-top: 16px; padding-top: clamp(40px, 5vw, 64px); }
+    .shop__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 26px; }
+    .preview-note { margin: 0; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: var(--radius-pill); background: var(--sbn-champagne); font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
+    .preview-note::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--sbn-rose-gold); }
+    .card.is-spot .card__frame { box-shadow: 0 0 0 1px rgba(138,100,32,.35), 0 0 0 9px rgba(183,110,121,.2), 0 24px 50px -26px rgba(138,100,32,.55); }
+    .card__frame { transition: box-shadow .5s var(--ease); }
+
+    /* short laptop screens: tighter type so the whole lineup still fits on the first screen */
+    @media (max-height: 760px) and (min-width: 761px) {
+      .hero-s { padding-top: clamp(20px, 4vh, 36px); }
+      .hero-s__eyebrow { font-size: 17px; }
+      .hero-s__title { margin-top: 4px; font-size: clamp(48px, 10.5vh, 78px); }
+      .hero-s__sub { margin-top: 10px; max-width: 62ch; font-size: 18px; }
+      .hero-s__ctas { margin-top: 18px; }
+      .hero-s .pill { height: 42px; }
+      .lineup { margin-top: 22px; min-height: 200px; }
+    }
+    /* Phones: the desktop look, scaled to the screen. The headline, both actions
+       side by side, then all seven arches in a row, slimmer so the whole
+       lineup fits the width of the screen. */
+    @media (max-width: 760px) {
+      .hero-s { height: auto; padding-top: clamp(40px, 8svh, 72px); }
+      .hero-s__title { font-size: min(calc((100vw - 36px) / 6.8), 72px); }
+      .hero-s__sub { margin-top: 14px; max-width: 30ch; font-size: 18px; }
+      .hero-s__ctas { gap: 12px 22px; margin-top: 24px; }
+      .lineup { flex: none; min-height: 0; margin-top: 44px; gap: 4px; height: min(calc((100vw - 44px) / 2.18), 44svh); }   /* 7 arches, 2:5, 4px apart, 10px from each edge */
+      .lineup__item { aspect-ratio: 2 / 5; }
+      .cats__track { gap: 12px; }
+      .cat { flex-basis: min(76vw, 340px); border-radius: 24px; }
+      .cat__body { left: 20px; right: 16px; bottom: 18px; }
+    }
+
+    /* =========================================================
+       5. TOOLBAR (filters + sort)
+       ========================================================= */
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 0 26px; border-bottom: 1px solid var(--line); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      height: 38px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--line);
+      font: 400 14px/1 var(--font-body); color: var(--sbn-espresso); transition: border-color .2s, background .2s, color .2s;
+    }
+    .chip:hover { border-color: var(--sbn-rose-deep); }
+    .chip[aria-pressed="true"] { background: var(--sbn-espresso); border-color: var(--sbn-espresso); color: var(--sbn-creme); }
+    .sort { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-soft); }
+    select {
+      height: 38px; padding: 0 34px 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--sbn-creme);
+      appearance: none; -webkit-appearance: none; font-size: 14px; color: var(--sbn-espresso);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%233A2A2C' stroke-width='1.2'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
+    .count { font-size: 14px; color: var(--ink-soft); margin: 22px 0 0; }
+
+    /* =========================================================
+       6. PRODUCT GRID
+       ========================================================= */
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; padding: 22px 0 90px; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
+      .card .btn { white-space: normal; height: auto; min-height: 48px; padding: 10px 12px; line-height: 1.35; text-align: center; letter-spacing: .12em; }
+    }
+    .card { display: flex; flex-direction: column; animation: rise .7s var(--ease) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    .card__frame { position: relative; aspect-ratio: 3 / 4; border-radius: var(--arch); overflow: hidden; background: var(--sbn-blush); }
+    .card__frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+    .card:hover .card__frame img { transform: scale(1.04); }
+    .card__badge { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--sbn-creme); color: var(--sbn-rose-deep); }
+    .card__cat { margin: 18px 0 4px; color: var(--ink-soft); }
+    .card__name { margin: 0; font: 600 22px/1.15 var(--font-head); }
+    .card__desc { margin: 6px 0 0; font-size: 14px; line-height: 21px; color: var(--ink-soft); }
+    .card__price { margin: 8px 0 14px; font-weight: 400; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .card__price s { font-size: 14px; color: var(--ink-soft); text-decoration-thickness: 1px; }
+    .card__price .per { font-size: 13px; color: var(--ink-soft); }
+    .card__price--ask { font-style: italic; color: var(--ink-soft); }
+    .card__row { margin-top: auto; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .sizes { display: flex; gap: 6px; flex-wrap: wrap; border: 0; margin: 0; padding: 0; }
+    .sizes legend { padding: 0; margin-bottom: 8px; color: var(--ink-soft); }
+    .size {
+      min-width: 38px; height: 34px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line);
+      font-size: 13px; transition: border-color .2s, background .2s, color .2s;
+    }
+    .size:hover { border-color: var(--sbn-rose-deep); }
+    .size[aria-pressed="true"] { background: var(--sbn-espresso); border-color: var(--sbn-espresso); color: var(--sbn-creme); }
+    .size-error { min-height: 18px; font-size: 13px; line-height: 18px; color: var(--sbn-rose-deep); }
+    .add.added { background: var(--sbn-espresso); }
+
+    /* =========================================================
+       7. CONSULTATION BAND
+       ========================================================= */
+
+
+    /* =========================================================
+       8. BAG DRAWER
+       ========================================================= */
+    .scrim { position: fixed; inset: 0; z-index: 60; background: rgba(58, 42, 44, 0.38); opacity: 0; pointer-events: none; transition: opacity .35s; }
+    .scrim.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; z-index: 61; top: 0; right: 0; bottom: 0; width: min(440px, 100%);
+      background: var(--sbn-creme); display: flex; flex-direction: column;
+      transform: translateX(100%); visibility: hidden;
+      transition: transform .45s var(--ease), visibility 0s linear .45s;
+    }
+    .drawer.open { transform: none; visibility: visible; transition: transform .45s var(--ease); box-shadow: -20px 0 60px rgba(58, 42, 44, 0.18); }
+    .drawer__head { display: flex; justify-content: space-between; align-items: center; padding: 24px 26px; border-bottom: 1px solid var(--line); }
+    .drawer__head h2 { margin: 0; font: 600 28px/1 var(--font-head); }
+    .drawer__head h2 em { font-style: italic; color: var(--sbn-rose-gold); }
+    .x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 20px; line-height: 1; }
+    .x:hover { border-color: var(--sbn-rose-deep); }
+    .drawer__body { flex: 1; overflow-y: auto; padding: 8px 26px; }
+    .line { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .line img { width: 76px; height: 96px; object-fit: cover; border-radius: 38px 38px 8px 8px; background: var(--sbn-blush); }
+    .line__name { margin: 0; font: 600 18px/1.2 var(--font-head); }
+    .line__meta { margin: 2px 0 10px; font-size: 13px; line-height: 18px; color: var(--ink-soft); }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-pill); height: 34px; }
+    .qty button { width: 32px; height: 32px; font-size: 16px; }
+    .qty span { min-width: 22px; text-align: center; font-size: 14px; }
+    .line__right { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+    .line__price { font-weight: 400; white-space: nowrap; }
+    .remove { font-size: 13px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+    .remove:hover { color: var(--sbn-rose-deep); }
+    .empty { text-align: center; padding: 70px 10px; }
+    .empty p.big { margin: 0 0 6px; font: italic 500 26px/1.2 var(--font-head); }
+    .empty p { color: var(--ink-soft); margin: 0 0 22px; }
+    .drawer__foot { padding: 20px 26px 26px; border-top: 1px solid var(--line); background: var(--sbn-champagne); }
+    .totals { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+    .totals strong { font: 600 26px/1 var(--font-head); }
+    .drawer__note { margin: 0 0 16px; font-size: 13px; line-height: 19px; color: var(--ink-soft); }
+    .drawer__foot .btn + .btn { margin-top: 10px; }
+    .wa-ico { width: 17px; height: 17px; }
+
+    /* toast */
+    .toast {
+      position: fixed; z-index: 70; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0;
+      background: var(--sbn-espresso); color: var(--sbn-creme); padding: 12px 20px; border-radius: var(--radius-pill);
+      font-size: 14px; transition: opacity .3s, transform .3s var(--ease); pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .toast__btn { margin-left: 14px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--sbn-blush); font: 500 11px/1 var(--font-body); letter-spacing: .15em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; }
+
+
+    /* Gold frames: shiny metallic border around every product photo (matches the other pages) */
+    :root { --gold-foil: linear-gradient(120deg, #8A6420 0%, #C9A04A 18%, #F7E7A8 32%, #B8862F 48%, #FBEFC0 62%, #A8792A 78%, #E9C978 100%); }
+    .card__frame { padding: 6px; background: var(--gold-foil); background-size: 220% 220%; animation: foil 7s ease-in-out infinite alternate;
+                   box-shadow: 0 0 0 1px rgba(138,100,32,.35), 0 24px 50px -26px rgba(138,100,32,.55); }
+    .card__frame img { border-radius: 994px 994px 10px 10px; }
+    .card__badge { left: 18px; bottom: 18px; }
+    .line img { padding: 3px; background: var(--gold-foil); box-shadow: 0 0 0 1px rgba(138,100,32,.3); }
+    @keyframes foil { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="assets/nav.css?v=9" />
+  <link rel="stylesheet" href="assets/footer.css?v=2" />
+  <link rel="stylesheet" href="assets/quiz.css?v=1" />
+  <link rel="stylesheet" href="assets/cta.css?v=1" />
+  <script src="assets/nav.js?v=9" defer></script>
+  <script src="assets/quiz.js?v=1" defer></script>
+</head>
+<body class="has-pill-nav">
+  <!-- ===================== NAVIGATION (styles: assets/nav.css · behaviour: assets/nav.js) ===================== -->
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="StyledBy.Nom home">
+      <img class="brand__logo" src="images/logo.png?v=3" width="195" height="60" alt="" />
+    </a>
+
+    <a class="nav__home" href="index.html">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3.5l7 5.7"/><path d="M5 8v8.5h10V8"/><path d="M8.6 16.5v-4.2h2.8v4.2"/></svg>
+      <span class="nav__home-label">Home</span>
+    </a>
+
+    <div class="nav__right">
+      <a class="nav__cta" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener" aria-label="Book a consultation">
+        <span>Book<span class="nav__cta-more">&nbsp;a Consult</span></span>
+        <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>
+      </a>
+      <button class="nav__bag" id="bagBtn" type="button" aria-haspopup="dialog" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="sr-only">Open your bag,</span><span class="bag-count" id="bagCount" aria-live="polite">0</span><span class="sr-only">items</span></button>
+      <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="xnav" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== WELCOME ===================== -->
+    <section class="hero-s" aria-labelledby="welcomeH">
+      <p class="hero-s__eyebrow rise" style="--d:0">The Shop</p>
+      <h1 class="hero-s__title rise" id="welcomeH" style="--d:1">Find your glow.</h1>
+      <p class="hero-s__sub rise" style="--d:2">Dresses, heritage wear, menswear and rentals, each one chosen and styled by Nom.</p>
+      <div class="hero-s__ctas rise" style="--d:3">
+        <a class="pill" href="#shop">Shop the edit</a>
+        <a class="link-more" data-ask href="#" target="_blank" rel="noopener">Ask Nom on WhatsApp <svg viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></a>
+      </div>
+      <div class="lineup" aria-label="Featured pieces">
+        <button type="button" class="lineup__item" data-go="royal-blue-maxi" style="--h:0.62;--d:3"><img src="images/shop/royal-blue-maxi.webp" alt="" width="480" height="640" style="object-position:50% 22%"><span class="lineup__cap" aria-hidden="true"></span></button>
+        <button type="button" class="lineup__item" data-go="modern-traditional" style="--h:0.74;--d:2"><img src="images/print-top-red-skirt.webp" alt="" width="480" height="640" style="object-position:50% 18%"><span class="lineup__cap" aria-hidden="true"></span></button>
+        <button type="button" class="lineup__item" data-go="eyelet-lace-shirt" style="--h:0.86;--d:1"><img src="images/shop/eyelet-lace-shirt.webp" alt="" width="480" height="640" style="object-position:50% 22%"><span class="lineup__cap" aria-hidden="true"></span></button>
+        <button type="button" class="lineup__item" data-go="purple-corset-gown" style="--h:1;--d:0"><img src="images/violet-gown.webp" alt="" width="480" height="640" style="object-position:50% 30%" fetchpriority="high"><span class="lineup__cap" aria-hidden="true"></span></button>
+        <button type="button" class="lineup__item" data-go="two-in-one-top" style="--h:0.86;--d:1"><img src="images/shop/two-in-one-top.webp" alt="" width="480" height="640" style="object-position:50% 20%"><span class="lineup__cap" aria-hidden="true"></span></button>
+        <button type="button" class="lineup__item" data-go="menswear-collection" style="--h:0.74;--d:2"><img src="images/kimono-beret.webp" alt="" width="480" height="640" style="object-position:50% 30%"><span class="lineup__cap" aria-hidden="true"></span></button>
+        <button type="button" class="lineup__item" data-go="imvunulo" style="--h:0.62;--d:3"><img src="images/shop/imvunulo.webp" alt="" width="480" height="640" style="object-position:50% 30%"><span class="lineup__cap" aria-hidden="true"></span></button>
+      </div>
+    </section>
+
+    <!-- ===================== SHOP BY CATEGORY ===================== -->
+    <section class="cats" id="cats" aria-labelledby="catsH">
+      <div class="wrap">
+        <h2 class="two-tone" id="catsH" data-reveal>Shop by category. <span>Start with what you need.</span></h2>
+      </div>
+      <!-- filled by the script: the six categories, with a copy either side so the slider can loop -->
+      <div class="cats__track" id="catTiles" role="group" aria-roledescription="carousel" aria-label="Shop by category" data-reveal></div>
+      <div class="cats__ctl">
+        <div class="cats__dots" id="catDots"></div>
+        <button type="button" class="cats__play" id="catPlay" aria-pressed="false" aria-label="Pause the slideshow">
+          <svg class="cp-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6"/></svg>
+          <svg class="cp-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5Z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCTS ===================== -->
+    <section class="wrap shop" id="shop" aria-labelledby="shopHeading">
+      <div class="shop__head" data-reveal>
+        <h2 class="two-tone" id="shopHeading">The edit. <span>Every piece, styled by Nom.</span></h2>
+        <!-- PREVIEW ONLY: remove once Nom confirms the sizes she stocks for each piece -->
+        <p class="preview-note">Sizes are placeholders until Nom confirms stock. Ask her on WhatsApp before you order.</p>
+      </div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter by category" id="filters"></div>
+        <label class="sort">Sort
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="cta" aria-labelledby="ctaH">
+      <div class="cta__in">
+        <p class="cta__eyebrow">Personal styling</p>
+        <h2 class="cta__title" id="ctaH">Want the whole look, <span>styled for you?</span></h2>
+        <p class="cta__sub">Book a 30-minute call. We’ll start with what you already own, then fill the gaps.</p>
+        <div class="cta__btns">
+          <a class="cta__pill" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book a consultation</a>
+          <a class="cta__link wa-link" href="#" target="_blank" rel="noopener" data-msg="Hi Nom 👋 I found your shop on your website and I’d love the whole look styled for me.">WhatsApp Nom <svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot">
+      <p class="foot__sign">Effortless style, styled by Nom.</p>
+      <div class="foot__row">
+        <p>© <span data-year>2026</span> StyledBy.Nom · Pretoria</p>
+        <nav aria-label="Footer">
+          <a href="https://www.instagram.com/styledby.nom/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@styledby_nom" target="_blank" rel="noopener">TikTok</a>
+          <a href="legal.html">Privacy &amp; terms</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script>document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });</script>
+
+  <!-- ===================== BAG DRAWER ===================== -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer__head">
+      <h2 id="drawerTitle">Your <em>bag</em></h2>
+      <button class="x" id="closeBag" type="button" aria-label="Close your bag">×</button>
+    </div>
+    <div class="drawer__body" id="lines"></div>
+    <div class="drawer__foot" id="bagFoot">
+      <div class="totals"><span class="label">Subtotal</span><strong id="subtotal">R0</strong></div>
+      <p class="drawer__note">Delivery or collection and payment are arranged with Nom on WhatsApp. Nothing is charged here.</p>
+      <a class="btn btn--primary btn--block" id="checkout" href="#" target="_blank" rel="noopener">
+        <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>
+        Send order on WhatsApp
+      </a>
+      <button class="btn btn--ghost btn--block" id="keepShopping" type="button">Continue shopping</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+  /* =========================================================
+     SETTINGS — replace before going live
+     ========================================================= */
+  const WHATSAPP_NUMBER = '27647090955';   // Nom's WhatsApp Business number, 064 709 0955 (international format, no + or spaces)
+  const STORAGE_KEY = 'sbn-bag-v1';
+
+  /* =========================================================
+     PRODUCTS — from Nom's WhatsApp catalogue (names, prices, crossed-out "was" prices).
+     price: null shows "Price on request" and swaps Add to bag for a WhatsApp question.
+     rental: true marks hire-only pieces. Sizes are placeholders until Nom confirms stock.
+     `pos` sets which part of the photo shows in the arch.
+     ========================================================= */
+  const W = ['XS','S','M','L','XL'], M = ['S','M','L','XL','XXL'];
+  const CAT_ORDER = ['Dresses & gowns', 'Tops', 'Skirts & pants', 'Heritage', 'Menswear', 'Rentals'];
+  const PRODUCTS = [
+    { id: 'purple-corset-gown', name: 'Purple Beaded Corset Gown', cat: 'Rentals', price: 1500, was: 2000, rental: true, sizes: W,
+      desc: 'Jewel-toned beaded corset gown with statement bow sleeves.', img: 'images/violet-gown.webp', pos: '50% 22%',
+      alt: 'Purple beaded gown with a thigh-high slit and dramatic bow sleeves' },
+    { id: 'royal-blue-maxi', name: 'Royal Blue Maxi Dress', cat: 'Dresses & gowns', price: 315, was: 350, sizes: W,
+      desc: 'Metal buckle detail at the ruched waist.', img: 'images/shop/royal-blue-maxi.webp', pos: '50% 25%',
+      alt: 'Royal blue long-sleeve maxi dress with a gold buckle at the ruched waist' },
+    { id: 'trio-dresses', name: 'The Trio Dresses', cat: 'Dresses & gowns', price: 1100, was: 1200, sizes: W,
+      desc: 'All three looks. The orange print set on its own is R480.', img: 'images/shop/trio-dresses.webp', pos: '50% 40%',
+      alt: 'Three outfits: an orange print kaftan with patterned trousers, a black off-shoulder gown and a pink floral maxi dress' },
+    { id: 'imvunulo', name: 'Imvunulo', cat: 'Heritage', price: 550, was: 650, sizes: ['S','M','L','XL'],
+      desc: 'Traditional Zulu women’s attire.', img: 'images/shop/imvunulo.webp', pos: '50% 30%',
+      alt: 'Zulu imvunulo with a red tiered pleated skirt, beaded belt and orange beaded collar' },
+    { id: 'eyelet-lace-shirt', name: 'Eyelet Lace-Sleeve Shirt', cat: 'Tops', price: 750, was: 950, sizes: W,
+      desc: 'White shirt with eyelet cut-out embroidered lace sleeves.', img: 'images/shop/eyelet-lace-shirt.webp', pos: '50% 30%',
+      alt: 'White shirt with eyelet cut-out lace sleeves worn with blue jeans' },
+    { id: 'chocolate-lace-corset', name: 'Chocolate Brown Lace Corset Dress', cat: 'Dresses & gowns', price: 350, was: 380, sizes: W,
+      desc: 'Sleeveless maxi with a structured lace corset and pleated skirt.', img: 'images/shop/chocolate-lace-corset.webp', pos: '50% 30%',
+      alt: 'Chocolate brown maxi dress with a lace corset bodice and pleated skirt' },
+    { id: 'puffed-up-jacket', name: 'Puffed Up Jacket', cat: 'Menswear', price: 450, was: 600, sizes: M,
+      desc: 'Black half-zip for a semi-classic look.', img: 'images/shop/puffed-up-jacket.webp', pos: '50% 25%',
+      alt: 'Man in a black half-zip jacket' },
+    { id: 'puff-sleeve-wrap-midi', name: 'White Puff Sleeve Wrap Midi', cat: 'Dresses & gowns', price: 340, was: 380, sizes: W,
+      desc: 'With a matching self-tie waist belt.', img: 'images/shop/puff-sleeve-wrap-midi.webp', pos: '50% 30%',
+      alt: 'White wrap midi dress with puff sleeves and a self-tie belt' },
+    { id: 'strapless-and-maxi', name: 'Strapless Dress & Maxi Dress', cat: 'Dresses & gowns', price: 650, was: 700, sizes: W,
+      desc: 'A pearl-trimmed black strapless dress and a blue striped maxi.', img: 'images/shop/strapless-and-maxi.webp', pos: '50% 50%',
+      alt: 'Black strapless dress with pearl trim beside a royal blue striped maxi dress' },
+    { id: 'umbhaco', name: 'Umbhaco', cat: 'Rentals', price: 500, was: 600, rental: true, sizes: W,
+      desc: 'Xhosa umbhaco with a beaded collar. For hire only.', img: 'images/red-beaded-dress.webp', pos: '50% 30%',
+      alt: 'Red-and-black umbhaco with a beaded statement collar' },
+    { id: 'corset-midi', name: 'Corset Spaghetti-Strap Midi', cat: 'Dresses & gowns', price: 300, was: 350, sizes: W,
+      desc: 'Structured corset bodice with a full, gathered skirt.', img: 'images/shop/corset-midi.webp', pos: '50% 35%',
+      alt: 'White corset-style spaghetti-strap midi dress' },
+    { id: 'two-in-one-top', name: 'Black & White 2-in-1 Top', cat: 'Tops', price: 350, was: 390, sizes: W,
+      desc: 'Waist-cinching bloused suit top. Wear it as a top or a dress.', img: 'images/shop/two-in-one-top.webp', pos: '50% 30%',
+      alt: 'Black fitted suit top with a built-in white collar and bell cuffs' },
+    { id: 'denim-cargo-jeans', name: 'Wide-Leg Denim Cargo Jeans', cat: 'Skirts & pants', price: 310, was: 350, sizes: W,
+      desc: 'Relaxed wide-leg denim. Denim is the way to go.', img: 'images/shop/denim-cargo-jeans.webp', pos: '50% 55%',
+      alt: 'Four pairs of wide-leg blue jeans, two with cargo pockets, on a rail' },
+    { id: 'formal-occasions-fit', name: 'Formal Occasions Fit', cat: 'Dresses & gowns', price: null, sizes: W,
+      desc: 'Sequin waistcoat with a blush tulle maxi skirt.', img: 'images/shop/formal-occasions-fit.webp', pos: '50% 30%',
+      alt: 'Sequinned waistcoat over a blush tulle maxi skirt' },
+    { id: 'mens-denim-jeans', name: 'Denim Jeans For Men', cat: 'Menswear', price: 390, was: 400, sizes: ['30','32','34','36','38'],
+      desc: 'Light-wash straight leg for any occasion.', img: 'images/shop/mens-denim-jeans.webp', pos: '50% 45%',
+      alt: 'Man in light-wash straight-leg jeans and a black graphic tee' },
+    { id: 'v-neck-summer-dress', name: 'V-Neck Summer Dress', cat: 'Dresses & gowns', price: 310, was: 350, sizes: W,
+      desc: 'Sky-blue floral halter with a jewelled bow.', img: 'images/shop/v-neck-summer-dress.webp', pos: '50% 30%',
+      alt: 'Light blue floral halter dress with a deep V and a jewelled bow' },
+    { id: 'amaphinifa', name: 'Amaphinifa', cat: 'Heritage', price: 180, was: 200, sizes: W,
+      desc: 'Traditional print pinafore dresses in a choice of prints.', img: 'images/shop/amaphinifa.webp', pos: '50% 60%',
+      alt: 'A rail of printed amaphinifa dresses in red, green, blue and mustard' },
+    { id: 'twist-front-wrap', name: 'Twist Front Wrap Dress', cat: 'Dresses & gowns', price: 280, was: 350, sizes: W,
+      desc: 'Draped terracotta dress with a high-slit skirt.', img: 'images/terracotta-dress.webp', pos: '50% 40%',
+      alt: 'Terracotta twist-front wrap dress with a high slit' },
+    { id: 'modern-traditional', name: 'Modern Traditional Wear', cat: 'Rentals', price: 500, was: 600, rental: true, sizes: W,
+      desc: 'Print bell-sleeve top and red column skirt. For weddings or brunch.', img: 'images/print-top-red-skirt.webp', pos: '50% 22%',
+      alt: 'Off-shoulder African-print top with bell sleeves and a fitted red maxi skirt' },
+    { id: 'barrel-pants', name: 'Barrel Pants', cat: 'Skirts & pants', price: 250, was: 280, sizes: W,
+      desc: 'Beige balloon fit with an elasticated waist.', img: 'images/shop/barrel-pants.webp', pos: '50% 50%',
+      alt: 'Cream barrel-leg balloon pants on a mannequin' },
+    { id: 'denim-midi-skirt', name: 'Denim Midi Skirt', cat: 'Skirts & pants', price: 300, was: 320, sizes: W,
+      desc: 'Distressed denim with a front slit and raw frayed hem.', img: 'images/shop/denim-midi-skirt.webp', pos: '50% 45%',
+      alt: 'Light-wash distressed denim midi skirt with a front slit' },
+    { id: 'korean-pants-fit', name: 'Korean Pants Fit', cat: 'Menswear', price: 430, was: 500, sizes: M,
+      desc: 'All-black denim jacket and relaxed pants for everyday wear.', img: 'images/black-denim-menswear.webp', pos: '50% 35%',
+      alt: 'Black denim jacket worn over a black tee with black pants' },
+    { id: 'traditional-menswear', name: 'Traditional Wear For Men', cat: 'Menswear', price: 250, was: 300, sizes: M,
+      desc: 'Tunic shirts with shweshwe-print trims, for special occasions.', img: 'images/shop/traditional-menswear.webp', pos: '50% 50%',
+      alt: 'Two men’s tunic shirts, pale yellow and white, with orange and blue print trims' },
+    { id: 'menswear-collection', name: 'Menswear Collection', cat: 'Menswear', price: 390, was: 500, sizes: M,
+      desc: 'Printed shirt and wide trousers in a semi-casual fit.', img: 'images/kimono-beret.webp', pos: '50% 30%',
+      alt: 'Black-and-white printed shirt worn with wide black trousers and a beret' },
+    { id: 'white-tee', name: 'White Off-Shoulder Tee', cat: 'Menswear', price: 250, was: 280, sizes: M,
+      desc: 'Relaxed dropped-shoulder casual tee.', img: 'images/shop/white-tshirt.webp', pos: '50% 30%',
+      alt: 'Man in a white sleeveless dropped-shoulder tee and a white cap' },
+  ];
+
+  /* =========================================================
+     HELPERS
+     ========================================================= */
+  const $ = (s) => document.querySelector(s);
+  const rand = (n) => 'R' + Math.round(n).toLocaleString('en-ZA').replace(/ /g, ' ');
+  const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+  /* Bag state: [{ id, size, qty }] — kept in this browser only */
+  let bag = [];
+  try { bag = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; bag = bag.filter(l => byId[l.id] && byId[l.id].price != null); } catch (e) { bag = []; }
+  const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch (e) {} };
+
+  document.querySelectorAll('[data-ask]').forEach(a => { a.href = waLink('Hi Nom, I found your shop on your website and I’d love some help choosing a size.'); });
+  document.querySelectorAll('.wa-link').forEach(a => { a.href = waLink(a.dataset.msg); });
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* =========================================================
+     FILTERS + GRID
+     ========================================================= */
+  const CATS = ['All', ...CAT_ORDER.filter(c => PRODUCTS.some(p => p.cat === c))];
+  let activeCat = 'All';
+  const filters = $('#filters');
+  CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = c;
+    b.setAttribute('aria-pressed', String(c === activeCat));
+    b.addEventListener('click', () => setCat(c));
+    filters.append(b);
+  });
+  $('#sort').addEventListener('change', renderGrid);
+
+  function setCat(c) {
+    activeCat = c;
+    filters.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x.textContent === c)));
+    renderGrid();
+  }
+
+  /* =========================================================
+     WELCOME: photo lineup, category tiles, reveals
+     ========================================================= */
+  const priceHTML = (p) => p.price == null ? 'Price on request'
+    : `${rand(p.price)}${p.was ? ` <s><span class="sr-only">was </span>${rand(p.was)}</s>` : ''}`;
+
+  /* Jump to a piece in the grid and light up its frame for a moment */
+  function goTo(id) {
+    const p = byId[id]; if (!p) return;
+    if (activeCat !== 'All' && activeCat !== p.cat) setCat('All');
+    const card = document.querySelector(`.card[data-id="${id}"]`); if (!card) return;
+    card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    card.classList.remove('is-spot'); void card.offsetWidth; card.classList.add('is-spot');
+    setTimeout(() => card.classList.remove('is-spot'), 2600);
+    const first = card.querySelector('.size, .add, a.btn'); if (first) first.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('.lineup__item[data-go]').forEach(b => {
+    const p = byId[b.dataset.go];
+    if (!p) { b.remove(); return; }
+    b.querySelector('img').alt = p.alt;
+    b.querySelector('.lineup__cap').innerHTML = `<b>${esc(p.name)}</b>${priceHTML(p)}`;
+    b.setAttribute('aria-label', `${p.name}, ${p.price == null ? 'price on request' : rand(p.price)}. Show it in the shop`);
+    b.addEventListener('click', () => goTo(p.id));
+  });
+
+  /* Shop by category: a full-width slider that moves on by itself.
+     The six cards are drawn three times (the copies either side are hidden from screen readers
+     and the Tab key) so it can loop forever: after each move it quietly hops back to the middle set. */
+  const COVERS = { 'Dresses & gowns': 'royal-blue-maxi', 'Tops': 'two-in-one-top', 'Skirts & pants': 'denim-midi-skirt',
+                   'Heritage': 'imvunulo', 'Menswear': 'puffed-up-jacket', 'Rentals': 'modern-traditional' };
+  const catNames = CATS.filter(c => c !== 'All');
+  const N = catNames.length;
+  const tileHTML = (c, copy) => {
+    const list = PRODUCTS.filter(p => p.cat === c);
+    const cover = byId[COVERS[c]] || list[0];
+    const n = list.length;
+    return `<button type="button" class="cat${copy ? ' cat--clone' : ''}" data-cat="${esc(c)}"${copy ? ' aria-hidden="true" tabindex="-1"' : ''}>
+        <span class="cat__img"><img src="${cover.img}" alt="" width="480" height="640" loading="lazy" decoding="async" style="object-position:${cover.pos}"></span>
+        <span class="cat__body"><span><span class="cat__name">${esc(c)}</span><span class="cat__count">${n} ${n === 1 ? 'piece' : 'pieces'}${c === 'Rentals' ? ' to hire' : ''}</span></span>
+          <span class="cat__go" aria-hidden="true"><svg viewBox="0 0 8 13"><path d="M1.5 1.5l5 5-5 5"/></svg></span></span>
+      </button>`;
+  };
+  const track = $('#catTiles'), catsSec = $('#cats'), playBtn = $('#catPlay');
+  track.innerHTML = [true, false, true].map(copy => catNames.map(c => tileHTML(c, copy)).join('')).join('');
+  $('#catDots').innerHTML = catNames.map((c, i) => `<button type="button" class="cats__dot" data-i="${i}" aria-label="Show ${esc(c)}"><span class="cats__pip"><i></i></span></button>`).join('');
+  const tiles = [...track.children], dots = [...$('#catDots').children];
+
+  const SLIDE = 4500;                      // ms each card leads before the next slides in
+  const stepW = () => (tiles[2 * N].offsetLeft - tiles[0].offsetLeft) / (2 * N);     // average card + gap (widths can be fractional)
+  const leftOf = k => tiles[Math.max(0, Math.min(tiles.length - 1, k))].offsetLeft - tiles[0].offsetLeft;   // exact scroll position of card k
+  const pos = () => Math.round(track.scrollLeft / stepW());
+  let active = -1, elapsed = 0, last = null, paused = false, hovering = false, focusIn = false, settleT = 0;
+
+  function setActive(i) {                  // i: 0..N-1
+    i = ((i % N) + N) % N;
+    if (i === active) return;
+    active = i; elapsed = 0;
+    dots.forEach((d, j) => {
+      if (j === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      d.querySelector('i').style.removeProperty('--p');
+    });
+  }
+  function normalize() {                   // keep the position inside the middle set
+    const k = pos();
+    if (k < N || k >= 2 * N) track.scrollTo({ left: leftOf(k < N ? k + N : k - N), behavior: 'auto' });
+  }
+  function go(k, smooth) {                 // k: card index across all three sets
+    setActive(k);
+    track.scrollTo({ left: leftOf(k), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+    clearTimeout(settleT); settleT = setTimeout(normalize, smooth ? 900 : 0);
+  }
+  track.addEventListener('scroll', () => {
+    setActive(pos());                      // a swipe or trackpad scroll also moves the dots (and restarts the timer)
+    clearTimeout(settleT); settleT = setTimeout(normalize, 150);
+  }, { passive: true });
+  dots.forEach((d, i) => d.addEventListener('click', () => go(N + i, true)));
+  track.addEventListener('click', (e) => {
+    const b = e.target.closest('.cat'); if (!b) return;
+    setCat(b.dataset.cat);
+    $('#shop').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+  addEventListener('resize', () => go(N + active, false));
+
+  // pause while pointing at or tabbing through the cards, off screen, in a background tab, or by the button
+  track.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+  track.addEventListener('pointerleave', () => { hovering = false; });
+  track.addEventListener('focusin', () => { focusIn = true; });
+  track.addEventListener('focusout', (e) => { focusIn = track.contains(e.relatedTarget); });
+  playBtn.addEventListener('click', () => {
+    paused = !paused;
+    playBtn.setAttribute('aria-pressed', String(paused));
+    playBtn.setAttribute('aria-label', paused ? 'Play the slideshow' : 'Pause the slideshow');
+  });
+  document.addEventListener('visibilitychange', () => { last = null; });
+  if ('IntersectionObserver' in window) {
+    catsSec.classList.add('is-off');
+    new IntersectionObserver(([en]) => catsSec.classList.toggle('is-off', !en.isIntersecting), { threshold: 0.3 }).observe(catsSec);
+  }
+  function tick(now) {
+    const run = !paused && !hovering && !focusIn && !document.hidden && !catsSec.classList.contains('is-off');
+    if (last !== null && run) elapsed += Math.min(now - last, 1000);
+    last = now;
+    dots[active].querySelector('i').style.setProperty('--p', Math.min(elapsed / SLIDE, 1).toFixed(3));
+    if (elapsed >= SLIDE) go(pos() + 1, true);
+    requestAnimationFrame(tick);
+  }
+  go(N, false);                            // start on the first real card, with copies already to its left
+  if (reduceMotion) playBtn.hidden = true; // reduced motion: no autoplay; swipe or use the dots
+  else requestAnimationFrame(tick);
+
+  /* Soft reveal as sections scroll into view */
+  const reveals = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduceMotion) {   // reduced motion: everything simply shows
+    const io = new IntersectionObserver((entries) => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(el => { el.classList.add('js-reveal'); io.observe(el); });
+  }
+
+  function renderGrid() {
+    let list = PRODUCTS.filter(p => activeCat === 'All' || p.cat === activeCat);
+    const s = $('#sort').value;
+    const val = (p, none) => p.price == null ? none : p.price;   // price on request sorts last
+    if (s === 'low') list = [...list].sort((a, b) => val(a, Infinity) - val(b, Infinity));
+    if (s === 'high') list = [...list].sort((a, b) => val(b, -Infinity) - val(a, -Infinity));
+    $('#count').textContent = `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`;
+
+    $('#grid').innerHTML = list.map((p, i) => {
+      const single = p.sizes.length === 1;
+      const ask = p.price == null;
+      const price = ask
+        ? `<p class="card__price card__price--ask">Price on request</p>`
+        : `<p class="card__price"><span>${rand(p.price)}${p.rental ? ' <span class="per">to hire</span>' : ''}</span> ${p.was ? `<s><span class="sr-only">was </span>${rand(p.was)}</s>` : ''}</p>`;
+      const action = ask
+        ? `<a class="btn btn--ghost btn--block" href="${waLink(`Hi Nom, what’s the price of the ${p.name}? I saw it in your shop.`)}" target="_blank" rel="noopener">Ask Nom the price</a>`
+        : `<button type="button" class="btn btn--primary btn--block add">${p.rental ? 'Add rental to bag' : 'Add to bag'}</button>`;
+      return `
+      <article class="card" style="animation-delay:${i * 60}ms" data-id="${p.id}">
+        <div class="card__frame">
+          <img src="${p.img}" alt="${esc(p.alt)}" width="480" height="640" loading="lazy" decoding="async" style="object-position:${p.pos}">
+          ${p.rental ? `<span class="card__badge label">Rental</span>` : ''}
+        </div>
+        <p class="card__cat label">${p.cat}</p>
+        <h3 class="card__name">${esc(p.name)}</h3>
+        ${p.desc ? `<p class="card__desc">${esc(p.desc)}</p>` : ''}
+        ${price}
+        <div class="card__row">
+          ${ask ? '' : `<fieldset class="sizes">
+            <legend class="label">Size</legend>
+            ${p.sizes.map(sz => `<button type="button" class="size" data-size="${sz}" aria-pressed="${single}">${sz}</button>`).join('')}
+          </fieldset>
+          <div class="size-error" aria-live="polite"></div>`}
+          ${action}
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  /* Card interactions (size pick + add) via one delegated listener */
+  $('#grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.card'); if (!card) return;
+    const sizeBtn = e.target.closest('.size');
+    if (sizeBtn) {
+      card.querySelectorAll('.size').forEach(b => b.setAttribute('aria-pressed', String(b === sizeBtn)));
+      card.querySelector('.size-error').textContent = '';
+      return;
+    }
+    const add = e.target.closest('.add'); if (!add) return;
+    const picked = card.querySelector('.size[aria-pressed="true"]');
+    if (!picked) { card.querySelector('.size-error').textContent = 'Choose a size first.'; return; }
+    if (add.classList.contains('added')) return;
+    addToBag(card.dataset.id, picked.dataset.size);
+    const label = add.textContent;
+    add.classList.add('added'); add.textContent = 'Added ✓';
+    setTimeout(() => { add.classList.remove('added'); add.textContent = label; }, 1400);
+  });
+
+  /* =========================================================
+     BAG
+     ========================================================= */
+  function addToBag(id, size) {
+    const line = bag.find(l => l.id === id && l.size === size);
+    line ? line.qty++ : bag.push({ id, size, qty: 1 });
+    save(); renderBag(true);
+    toast(`${byId[id].name} added to your bag`, true);
+  }
+
+  function renderBag(bump = false) {
+    const count = bag.reduce((n, l) => n + l.qty, 0);
+    const total = bag.reduce((n, l) => n + l.qty * byId[l.id].price, 0);
+    const badge = $('#bagCount');
+    badge.textContent = count;
+    badge.classList.toggle('has-items', count > 0);
+    if (bump) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
+
+    $('#subtotal').textContent = rand(total);
+    $('#bagFoot').hidden = count === 0;
+
+    $('#lines').innerHTML = count === 0
+      ? `<div class="empty"><p class="big">Your bag is empty.</p><p>Find a piece that makes you glow.</p><button class="btn btn--ghost" type="button" data-close>Browse the shop</button></div>`
+      : bag.map((l, i) => {
+          const p = byId[l.id];
+          return `
+          <div class="line">
+            <img src="${p.img}" alt="" style="object-position:${p.pos}">
+            <div>
+              <p class="line__name">${esc(p.name)}</p>
+              <p class="line__meta">${l.size === 'One size' ? 'One size' : 'Size ' + l.size} · ${rand(p.price)} ${p.rental ? 'to hire' : 'each'}</p>
+              <div class="qty" role="group" aria-label="Quantity of ${esc(p.name)}">
+                <button type="button" data-dec="${i}" aria-label="Remove one">−</button>
+                <span>${l.qty}</span>
+                <button type="button" data-inc="${i}" aria-label="Add one">+</button>
+              </div>
+            </div>
+            <div class="line__right">
+              <span class="line__price">${rand(p.price * l.qty)}</span>
+              <button type="button" class="remove" data-rm="${i}">Remove</button>
+            </div>
+          </div>`;
+        }).join('');
+
+    // WhatsApp order message
+    const lines = bag.map(l => `• ${byId[l.id].name}${byId[l.id].rental ? ' (rental)' : ''}, ${l.size === 'One size' ? 'one size' : 'size ' + l.size} × ${l.qty} = ${rand(byId[l.id].price * l.qty)}`);
+    const hasRental = bag.some(l => byId[l.id].rental);
+    const msg = `Hi Nom, I’d like to order from your shop:\n\n${lines.join('\n')}\n\nSubtotal: ${rand(total)}\n\nName: \nDelivery or collection: ${hasRental ? '\nRental dates: ' : ''}\n\nPlease confirm availability and payment details. Thank you!`;
+    $('#checkout').href = waLink(msg);
+  }
+
+  $('#lines').addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('[data-close]')) return closeBag();
+    const inc = t.dataset.inc, dec = t.dataset.dec, rm = t.dataset.rm;
+    if (inc !== undefined) bag[inc].qty++;
+    else if (dec !== undefined) { bag[dec].qty--; if (bag[dec].qty < 1) bag.splice(dec, 1); }
+    else if (rm !== undefined) bag.splice(rm, 1);
+    else return;
+    save(); renderBag();
+  });
+
+  /* Drawer open / close with focus handling */
+  let lastFocus = null;
+  function openBag() {
+    lastFocus = document.activeElement;
+    $('#drawer').classList.add('open'); $('#scrim').classList.add('open');
+    $('#drawer').setAttribute('aria-hidden', 'false'); document.body.classList.add('no-scroll');
+    $('#bagBtn').setAttribute('aria-expanded', 'true');
+    setTimeout(() => $('#closeBag').focus(), 50);
+  }
+  function closeBag() {
+    $('#drawer').classList.remove('open'); $('#scrim').classList.remove('open');
+    $('#drawer').setAttribute('aria-hidden', 'true'); document.body.classList.remove('no-scroll');
+    $('#bagBtn').setAttribute('aria-expanded', 'false');
+    if (lastFocus) lastFocus.focus();
+  }
+  $('#bagBtn').addEventListener('click', openBag);
+  if (location.hash === '#bag') openBag();
+  $('#closeBag').addEventListener('click', closeBag);
+  $('#keepShopping').addEventListener('click', closeBag);
+  $('#scrim').addEventListener('click', closeBag);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('#drawer').classList.contains('open')) closeBag();
+    if (e.key === 'Tab' && $('#drawer').classList.contains('open')) {   // keep focus inside the drawer
+      const f = [...$('#drawer').querySelectorAll('a[href], button:not([hidden])')].filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* Toast */
+  let tt;
+  function toast(text, withBagButton = false) {
+    const t = $('#toast'); t.textContent = text;
+    if (withBagButton) {      // the nav (and its bag) scrolls away, so offer the bag right here
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'toast__btn'; b.textContent = 'View bag';
+      b.addEventListener('click', () => { t.classList.remove('show'); openBag(); });
+      t.append(b);
+    }
+    t.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), withBagButton ? 4000 : 2200);
+  }
+
+  renderGrid();
+  renderBag();
+  </script>
+</body>
+</html>

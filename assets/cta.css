@@ -1,0 +1,41 @@
+/* =========================================================
+   StyledBy.Nom — the closing call to action on the shop, services
+   and lookbook pages (the home page's contact section is the same
+   style, with cards). Centred and calm: a small label, a two-tone
+   headline, one line, then a dark pill and a text link.
+   Markup: <section class="cta"><div class="cta__in">…</div></section>
+   ========================================================= */
+.cta {
+  --cta-ink: var(--sbn-espresso, #3A2A2C);
+  --cta-soft: var(--ink-soft, #6B5A5C);
+  --cta-quiet: #8A7A7C;
+  --cta-accent: var(--sbn-rose-deep, #8C4A55);
+  --cta-line: var(--line, rgba(58, 42, 44, 0.14));
+  --cta-font: "General Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cta-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 0 0 104px;
+}
+.cta__in { width: var(--wrap, min(1240px, 100% - 48px)); margin: 0 auto; padding-top: 96px; border-top: 1px solid var(--cta-line); text-align: center; }
+.cta__eyebrow { margin: 0 0 10px; font: 600 clamp(17px, 1.5vw, 21px)/1.2 var(--cta-font); letter-spacing: -0.01em; word-spacing: .06em; color: var(--cta-accent); }
+.cta__title { margin: 0; font: 600 clamp(36px, 4.6vw, 64px)/1.06 var(--cta-font); letter-spacing: -0.04em; color: var(--cta-ink); text-wrap: balance; }
+.cta__title span { color: var(--cta-quiet); }
+.cta__sub { margin: 18px auto 0; max-width: 38ch; font: 400 clamp(18px, 1.6vw, 22px)/1.42 var(--cta-font); letter-spacing: -0.01em; word-spacing: .06em; color: var(--cta-soft); text-wrap: balance; }
+.cta__btns { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 16px 32px; margin-top: 30px; }
+.cta__pill {
+  display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 26px; border-radius: 999px;
+  background: var(--cta-ink); color: var(--sbn-creme, #FBF6EE); font: 500 16px/1 var(--cta-font); letter-spacing: -0.005em; white-space: nowrap; text-decoration: none;
+  transition: background-color .25s, transform .25s var(--cta-ease);
+}
+.cta__pill:hover { background: #24191B; transform: translateY(-1px); }
+.cta__link { display: inline-flex; align-items: center; gap: 6px; font: 500 16px/1.2 var(--cta-font); word-spacing: .06em; color: var(--cta-accent); text-decoration: none; }
+.cta__link svg { width: 7px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: translate .3s var(--cta-ease); }
+.cta__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cta__link:hover svg { translate: 3px 0; }
+.cta :focus-visible { outline: 2px solid var(--cta-ink); outline-offset: 3px; border-radius: 6px; }
+@media (max-width: 560px) {
+  .cta { padding-bottom: 72px; }
+  .cta__in { padding-top: 64px; }
+  .cta__btns { flex-direction: column; gap: 18px; }
+  .cta__pill { width: min(100%, 320px); }
+}
+@media (prefers-reduced-motion: reduce) { .cta__pill, .cta__link svg { transition: none; } }

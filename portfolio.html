@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />   <!-- client preview: keep it out of search results -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lookbook — StyledBy.Nom</title>
+  <meta name="description" content="The StyledBy.Nom lookbook: heritage, evening, everyday and menswear looks styled by Nom, a personal stylist in Pretoria." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" />
+  <style>
+    /* =========================================================
+       1. BRAND TOKENS (same as shop.html)
+       ========================================================= */
+    :root {
+      --sbn-rose-gold: #B76E79;
+      --sbn-rose-deep: #8C4A55;
+      --sbn-blush: #E8C9C1;
+      --sbn-creme: #FBF6EE;
+      --sbn-champagne: #F1E6D6;
+      --sbn-espresso: #3A2A2C;
+      --ink-soft: #6B5A5C;
+      --line: rgba(58, 42, 44, 0.14);
+      --font-head: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Jost", system-ui, sans-serif;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --wrap: min(1240px, 100% - 48px);
+      --gold-foil: linear-gradient(120deg, #8A6420 0%, #C9A04A 18%, #F7E7A8 32%, #B8862F 48%, #FBEFC0 62%, #A8792A 78%, #E9C978 100%);
+      --paper: #fffaf3;
+      --flip-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+      --flip-dur: 1s;
+    }
+
+    /* =========================================================
+       2. BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--sbn-creme); color: var(--sbn-espresso); font: 300 17px/28px var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: var(--sbn-rose-deep); text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--sbn-rose-deep); outline-offset: 3px; border-radius: 6px; }
+    .label { font: 500 12px/16px var(--font-body); letter-spacing: 0.15em; text-transform: uppercase; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    ::selection { background: #e8c9c1; color: #3a2a2c; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 26px; border: 0; border-radius: var(--radius-pill); cursor: pointer; font: 500 12px/1 var(--font-body); letter-spacing: 0.15em; text-transform: uppercase; white-space: nowrap; transition: background-color .25s var(--ease), color .25s, border-color .25s, transform .25s var(--ease); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn--primary { background: var(--sbn-rose-deep); color: var(--sbn-creme); }
+    .btn--primary:hover { background: #743B45; }
+    .btn--ghost { border: 1px solid var(--sbn-rose-deep); background: none; color: var(--sbn-rose-deep); }
+    .btn--ghost:hover { background: var(--sbn-rose-deep); color: var(--sbn-creme); }
+    .tbc { background: rgba(232, 201, 193, .55); color: var(--sbn-rose-deep); padding: 1px 6px; border-radius: 4px; }
+    .placeholder-note { width: var(--wrap); margin: 0 auto; padding: 4px 0 40px; font-size: 13px; line-height: 20px; color: var(--ink-soft); text-align: center; }
+
+    /* =========================================================
+       3. THE LOOKBOOK
+       A hardcover book you open and page through. On computers it's a
+       real two-page spread: drag a page by its corner, click its edge, or
+       use the arrow keys. lb.js turns the pages and works out the light:
+       the shade on a turning page, the shadow it throws on the page
+       below, and the page edges that build up on each side as you read.
+       On phones the same pages sit in a row you swipe through.
+       Every size inside the book is in em, so the whole book scales
+       with the screen (1em ≈ the page height ÷ 38).
+       ========================================================= */
+    .lb {
+      /* as big as the screen allows: the bar above (86px) and the controls below (~66px) */
+      --page-h: clamp(380px, min(calc(100svh - 152px), calc((100vw - 230px) / 1.5)), 1000px);
+      --page-w: calc(var(--page-h) * 0.75);
+      position: relative; isolation: isolate; padding: 4px 0 4px;
+    }
+    body.has-pill-nav.lb-page { padding-top: calc(var(--nav-edge, 24px) + var(--nav-height, 60px) + 2px); }
+    /* warm light on the table and the site's dotted ring behind the book */
+    .lb__bg { position: absolute; z-index: -1; inset: -90px 0 0; overflow: hidden; pointer-events: none; }
+    .lb__bg::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 58% at 50% 46%, #f3ddd3 0%, rgba(243, 221, 211, .45) 45%, transparent 75%); }
+    .lb__ring { position: absolute; left: 50%; top: calc(90px + 4px + var(--page-h) / 2 + 8px); width: calc(var(--page-h) * 1.6); aspect-ratio: 1; translate: -50% -50%; color: var(--sbn-espresso); opacity: .26; }
+    .lb__ring svg { display: block; width: 100%; height: 100%; overflow: visible; animation: lb-spin 160s linear infinite; }
+    .lb__ring circle { fill: none; stroke: currentColor; stroke-width: .7; stroke-linecap: round; stroke-dasharray: 0 1; }
+    .lb__ring .faint { stroke-width: .45; opacity: .6; }
+    @keyframes lb-spin { to { rotate: 360deg; } }
+
+    .lb__stage { position: relative; height: calc(var(--page-h) + 16px); display: grid; place-items: center; perspective: calc(var(--page-h) * 3.2); perspective-origin: 50% 40%; }
+    /* The camera: closed, the book lies on the table a little further away; open, it comes up close */
+    .book-cam { transform-style: preserve-3d; transition: transform 1.2s var(--ease); }
+    .lb__stage[data-pos="front"] .book-cam, .lb__stage[data-pos="back"] .book-cam { transform: translateY(1.5%) rotateX(16deg) scale(.9); }
+    .book-in { transform-style: preserve-3d; animation: book-in 1.4s var(--ease) .1s both; }      /* the book is set down on the table */
+    @keyframes book-in { from { opacity: 0; transform: translateY(80px) rotateX(14deg) scale(.94); } }
+    .book-tilt { transform-style: preserve-3d; transition: transform 1s var(--ease); }
+
+    .book {
+      --ov: .42em;           /* how far the hard covers stick out past the pages */
+      --T: 1.25em;          /* thickness of the closed book */
+      --edge: #f7efe3;
+      position: relative; width: calc(var(--page-w) * 2); height: var(--page-h);
+      transform-style: preserve-3d; transform: translateX(-25%);       /* closed: the cover sits in the middle */
+      transition: transform var(--flip-dur) var(--flip-ease);
+      font-size: clamp(12px, calc(var(--page-h) / 38), 26px); line-height: 1.45; font-weight: 400;
+      touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    }
+    .book[data-pos="open"] { transform: none; }
+    .book[data-pos="back"] { transform: translateX(25%); }
+    .no-anim .book, .no-anim .book-cam, .no-anim .book__case, .no-anim .book__side, .no-anim .book__foot { transition: none !important; }
+
+    /* The case: cloth-covered boards under the pages, with the book's shadow on the table */
+    .book__case {
+      position: absolute; top: calc(var(--ov) * -1); bottom: calc(var(--ov) * -1); left: calc(50% - 2px); right: calc(var(--ov) * -1);
+      border-radius: 3px 6px 6px 3px; transform: translateZ(-2px); pointer-events: none;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .028) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 3px),
+        radial-gradient(120% 90% at 50% 0%, #563c41, #33252a 75%);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .07),
+        0 1px 1px rgba(36, 26, 28, .35),
+        0 .5em 1em -.3em rgba(36, 26, 28, .4),
+        0 2.2em 3.6em -1.4em rgba(36, 26, 28, .55),
+        0 4em 6em -3em rgba(58, 42, 44, .35);
+      transition: left var(--flip-dur) var(--flip-ease), right var(--flip-dur) var(--flip-ease), border-radius var(--flip-dur);
+    }
+    .book[data-pos="open"] .book__case { left: calc(var(--ov) * -1); border-radius: 6px; }
+    .book[data-pos="back"] .book__case { left: calc(var(--ov) * -1); right: calc(50% - 2px); border-radius: 6px 3px 3px 6px; }
+    /* The edges of the pages underneath, at the outer edge of each side. They build up on the left as you read. */
+    .book__block { position: absolute; inset: 0; transform: translateZ(-1px); pointer-events: none; }
+    .book__block::before, .book__block::after {
+      content: ""; position: absolute; top: .06em; bottom: .06em;
+      background: repeating-linear-gradient(90deg, var(--edge) 0 1.3px, #d6c7b1 1.3px 2px);
+      box-shadow: 0 .15em .3em -.1em rgba(36, 26, 28, .35);
+    }
+    .book__block::before { right: 100%; width: calc(var(--sl, 0) * .05em); border-radius: 3px 0 0 3px; }
+    .book__block::after { left: 100%; width: calc(var(--sr, 0) * .05em); border-radius: 0 3px 3px 0; }
+    /* Thickness of the closed book: the page edges along its side and bottom, between the two boards */
+    .book__side, .book__foot { position: absolute; pointer-events: none; opacity: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: opacity .35s; }
+    .book__side { top: calc(var(--ov) * -1); bottom: calc(var(--ov) * -1); width: var(--T);
+      background: linear-gradient(90deg, #2c2023 0 .16em, transparent .16em calc(100% - .16em), #2c2023 calc(100% - .16em)),
+                  linear-gradient(90deg, rgba(36, 26, 28, .05), rgba(36, 26, 28, .2)),
+                  repeating-linear-gradient(90deg, var(--edge) 0 1.3px, #d9cab5 1.3px 2px); }
+    .book__side--r { left: calc(100% + var(--ov)); transform-origin: 0 50%; transform: rotateY(90deg); }
+    .book__side--l { right: calc(100% + var(--ov)); transform-origin: 100% 50%; transform: rotateY(-90deg); }
+    .book__foot { top: calc(100% + var(--ov)); height: var(--T);
+      background: linear-gradient(180deg, #2c2023 0 .16em, transparent .16em calc(100% - .16em), #2c2023 calc(100% - .16em)),
+                  linear-gradient(180deg, rgba(36, 26, 28, .12), rgba(36, 26, 28, .3)),
+                  repeating-linear-gradient(180deg, var(--edge) 0 1.3px, #d9cab5 1.3px 2px);
+      transform-origin: 50% 0; transform: rotateX(-90deg); }
+    .book__foot--r { left: 50%; right: calc(var(--ov) * -1); }
+    .book__foot--l { left: calc(var(--ov) * -1); right: 50%; }
+    .book[data-pos="front"] :is(.book__side--r, .book__foot--r), .book[data-pos="back"] :is(.book__side--l, .book__foot--l) { opacity: 1; transition: opacity .5s .45s; }
+
+    /* A leaf is one sheet: its front is a right-hand page, its back the next left-hand page.
+       lb.js sets its angle (rotateY) and --sh, how far it's lifted (0 flat, 1 upright). */
+    .leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-style: preserve-3d; transform-origin: 0 50%; }
+
+    .page {
+      /* the shadow a turning page throws on this one: --cx where its edge falls, --cw how wide, --co how dark */
+      --cast: linear-gradient(var(--from-spine), transparent calc(var(--cx, 200%) - .5%), rgba(36, 26, 28, calc(var(--co, 0) * .55)) var(--cx, 200%), rgba(36, 26, 28, calc(var(--co, 0) * .24)) calc(var(--cx, 200%) + var(--cw, 10%) * .35), transparent calc(var(--cx, 200%) + var(--cw, 10%)));
+      /* the fold: a dark crease, then light where the paper curves up out of it */
+      --gutter: linear-gradient(var(--from-spine), rgba(36, 26, 28, .3) 0, rgba(36, 26, 28, .13) 1.3%, rgba(36, 26, 28, .05) 4.5%, rgba(255, 255, 255, .17) 7.5%, rgba(255, 255, 255, 0) 13%);
+      --outer: linear-gradient(var(--from-edge), rgba(36, 26, 28, .08), transparent 2.5%);
+      /* gloss on photos and covers that moves with the light (--mx follows the mouse) */
+      --sheen: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .07) 44%, rgba(255, 255, 255, .15) 48%, rgba(255, 255, 255, .05) 53%, transparent 60%) calc(50% - var(--mx, 0) * 90%) 0 / 260% 100% no-repeat;
+      --from-spine: to right; --from-edge: to left;
+      position: absolute; inset: 0; overflow: hidden;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.07'/%3E%3C/svg%3E"),
+        radial-gradient(130% 90% at 35% 25%, #fffdf9 0%, var(--paper) 55%, #f5ebdd 100%);
+      color: var(--sbn-espresso);
+    }
+    .page--front { border-radius: 0 3px 3px 0; }
+    .page--back { --from-spine: to left; --from-edge: to right; transform: rotateY(180deg); border-radius: 3px 0 0 3px; }
+    .page::after { content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; background: var(--cast), var(--gutter), var(--outer); }
+    :is(.shot, .cover, .backcover)::after { background: var(--sheen), var(--cast), var(--gutter), var(--outer); }
+    /* the shade on a page while it's lifted: darker towards the outer edge, with light on the curl */
+    .page::before {
+      content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: calc(var(--sh, 0) * .95);
+      background: linear-gradient(var(--from-spine), rgba(36, 26, 28, .05) 0%, rgba(36, 26, 28, .2) 50%, rgba(255, 255, 255, .16) 76%, rgba(36, 26, 28, .34) 100%);
+    }
+
+    /* Outer edge of each page: click to turn; the page lifts and its corner curls on hover */
+    .turn { position: absolute; top: 0; bottom: 0; z-index: 10; width: 15%; cursor: grab; }
+    .page--front > .turn { right: 0; }
+    .page--back > .turn { left: 0; }
+    .lb__stage.is-dragging, .lb__stage.is-dragging * { cursor: grabbing !important; }
+    .turn::after { content: ""; position: absolute; bottom: 0; width: 3.4em; height: 3.4em; opacity: 0; transition: opacity .3s; }
+    .page--front > .turn::after { right: 0; background: linear-gradient(135deg, transparent 49%, rgba(58, 42, 44, .18) 50%, #f1e6d6 58%, #fffaf3 100%); border-top-left-radius: 6px; box-shadow: -4px -4px 10px -6px rgba(58, 42, 44, .4); }
+    .page--back > .turn::after { left: 0; background: linear-gradient(225deg, transparent 49%, rgba(58, 42, 44, .18) 50%, #f1e6d6 58%, #fffaf3 100%); border-top-right-radius: 6px; box-shadow: 4px -4px 10px -6px rgba(58, 42, 44, .4); }
+    .turn:hover::after { opacity: 1; }
+
+    /* Small print shared by the pages */
+    .kick { margin: 0; font: 500 max(10px, .7em)/1.3 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--sbn-rose-deep); }
+    .folio { position: absolute; bottom: 1.25em; font: 500 max(10px, .66em)/1 var(--font-body); letter-spacing: .22em; color: var(--ink-soft); }
+    .page--front .folio { right: 2.2em; }
+    .page--back .folio { left: 2.2em; }
+    .pg { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 2.6em 2.3em 3em 2.9em; }
+    .page--back .pg { padding: 2.6em 2.9em 3em 2.3em; }
+    .pg h2 { margin: .3em 0 0; font: 500 2.35em/1.02 var(--font-head); letter-spacing: -.01em; }
+    .pg h2 em { font-style: italic; color: var(--sbn-rose-gold); }
+    .pg p { margin: .85em 0 0; color: var(--ink-soft); }
+    .book .btn { height: 3.5em; padding: 0 1.7em; font-size: max(10px, .74em); letter-spacing: .14em; }
+
+    /* ---- Cover ---- */
+    /* The covers are boards: a little bigger than the pages, with a hinge groove beside the spine */
+    .cover, .backcover { inset: calc(var(--ov) * -1) calc(var(--ov) * -1) calc(var(--ov) * -1) 0; }
+    .cover { background: #2b1f21; color: var(--sbn-creme); border-radius: 2px 6px 6px 2px; cursor: pointer; }
+    .cover__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+    .cover__shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(36, 26, 28, .72) 0%, rgba(36, 26, 28, .12) 34%, rgba(36, 26, 28, 0) 52%, rgba(36, 26, 28, .78) 100%); }
+    .cover__frame { position: absolute; inset: 1.1em; border: 1px solid rgba(247, 231, 168, .6); pointer-events: none; }
+    .cover::after, .backcover::after {
+      --hinge: linear-gradient(var(--from-spine), rgba(0, 0, 0, .55) 0, rgba(255, 255, 255, .12) .3em, rgba(0, 0, 0, .12) .7em, transparent 1.1em,
+               transparent 1.3em, rgba(0, 0, 0, .3) 1.42em, rgba(255, 255, 255, .2) 1.55em, transparent 1.8em);
+      background: var(--sheen), var(--hinge);
+    }
+    .cover__top { position: absolute; top: 2.2em; left: 0; right: 0; text-align: center; }
+    .cover__logo { width: auto; height: 2.3em; margin: 0 auto; filter: brightness(0) invert(1); opacity: .95; }
+    .cover__mast {      /* stamped in gold foil that catches the light as you move */
+      margin: .12em 0 0; font: 600 calc(var(--page-w) * .148)/.92 var(--font-head); letter-spacing: .05em; text-transform: uppercase;
+      background: linear-gradient(100deg, #8A6420 0%, #C9A04A 18%, #F7E7A8 calc(34% + var(--mx, 0) * 50%), #B8862F 52%, #FBEFC0 calc(68% + var(--mx, 0) * 30%), #A8792A 84%, #E9C978 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .4)) drop-shadow(0 .3em .8em rgba(0, 0, 0, .35));
+    }
+    .cover__issue { margin: .9em 0 0; font: 500 max(10px, .7em)/1 var(--font-body); letter-spacing: .34em; text-transform: uppercase; color: rgba(251, 246, 238, .88); }
+    .cover__lines { position: absolute; left: 2.4em; right: 2.4em; bottom: 2.4em; }
+    .cover__big { margin: 0; font: 500 2.2em/1 var(--font-head); }
+    .cover__big em { color: #f1d3cc; }
+    .cover__sub { margin: .9em 0 0; font: 500 max(10px, .66em)/1.5 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: rgba(251, 246, 238, .82); }
+    .cover__open {      /* a tab on the cover's outer edge */
+      position: absolute; right: 1.6em; top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; gap: .5em;
+      padding: .7em 1.2em; border-radius: 999px; background: rgba(251, 246, 238, .92); color: var(--sbn-espresso);
+      font: 500 max(10px, .7em)/1 var(--font-body); letter-spacing: .2em; text-transform: uppercase;
+      box-shadow: 0 0 0 0 rgba(251, 246, 238, .6); animation: open-pulse 2.4s ease-out infinite;
+    }
+    .cover__open svg { width: .9em; height: .9em; }
+    @keyframes open-pulse { 70% { box-shadow: 0 0 0 .9em rgba(251, 246, 238, 0); } 100% { box-shadow: 0 0 0 0 rgba(251, 246, 238, 0); } }
+
+    /* ---- Back cover ---- */
+    .backcover {
+      color: var(--sbn-creme); border-radius: 6px 2px 2px 6px;
+      background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .028) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 3px), radial-gradient(circle at 50% 40%, #4a3437, #2b1f21 70%);
+    }
+    .backcover__in { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .2em; padding: 2em; text-align: center; }
+    .backcover__line { margin: .9em 0 0; font: italic 500 1.6em/1.2 var(--font-head); }
+    .backcover__again { margin-top: 2em; padding: .9em 1.6em; border: 1px solid rgba(251, 246, 238, .45); border-radius: 999px; background: none; color: var(--sbn-creme); cursor: pointer; font: 500 max(10px, .7em)/1 var(--font-body); letter-spacing: .2em; text-transform: uppercase; transition: background-color .25s, color .25s; }
+    .backcover__again:hover { background: var(--sbn-creme); color: var(--sbn-espresso); }
+
+    /* ---- Welcome ---- */
+    .intro h2 { font-size: 2.6em; }
+    .howto { list-style: none; margin: 1.6em 0 0; padding: 1.2em 0 0; border-top: 1px solid var(--line); display: grid; gap: 1em; }
+    .howto li { display: grid; grid-template-columns: 2.2em 1fr; gap: .9em; align-items: center; font-size: .95em; line-height: 1.4; color: var(--ink-soft); }
+    .howto b { color: var(--sbn-espresso); font-weight: 500; }
+    .howto__ico { width: 2.2em; height: 2.2em; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(183, 110, 121, .5); color: var(--sbn-rose-deep); font: 600 .9em/1 var(--font-body); }
+    .howto__ico svg { width: 1em; height: 1em; }
+    .intro__sig { margin-top: auto !important; font: italic 500 1.5em/1 var(--font-head) !important; color: var(--sbn-espresso) !important; }
+
+    /* ---- Contents ---- */
+    .toc__chips { display: flex; flex-wrap: wrap; gap: .4em; margin: 1.1em 0 .6em; }
+    .toc__chip { padding: .5em .95em; border: 1px solid var(--line); border-radius: 999px; background: none; cursor: pointer; font: 400 max(10.5px, .74em)/1 var(--font-body); color: var(--sbn-espresso); transition: background-color .2s, color .2s, border-color .2s; }
+    .toc__chip:hover { border-color: var(--sbn-rose-deep); }
+    .toc__chip[aria-pressed="true"] { background: var(--sbn-espresso); border-color: var(--sbn-espresso); color: var(--sbn-creme); }
+    .toc__list { list-style: none; margin: 0; padding: 0; }
+    .toc__item {
+      width: 100%; display: flex; align-items: baseline; gap: .7em; padding: .42em 0; border: 0; border-bottom: 1px solid var(--line);
+      background: none; cursor: pointer; text-align: left; color: var(--sbn-espresso); font: inherit;
+      transition: opacity .3s, color .25s;
+    }
+    .toc__no { flex: none; width: 1.8em; font: italic 500 1.05em/1 var(--font-head); color: var(--sbn-rose-gold); }
+    .toc__t { font: 500 1.12em/1.2 var(--font-head); transition: transform .35s var(--ease); }
+    .toc__lead { flex: 1; min-width: 1em; border-bottom: 1px dotted rgba(58, 42, 44, .3); transform: translateY(-.25em); }
+    .toc__pg { flex: none; font: 500 max(10px, .7em)/1 var(--font-body); letter-spacing: .12em; color: var(--ink-soft); }
+    .toc__item:hover .toc__t, .toc__item:focus-visible .toc__t { transform: translateX(.35em); color: var(--sbn-rose-deep); }
+    .toc__item.is-dim { opacity: .28; }
+
+    /* ---- Look photo (left-hand pages) ---- */
+    .shot { background: #2b1f21; }
+    .shot__frame { position: absolute; inset: 0; }
+    .shot__frame > img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .shot__frame::after { content: ""; position: absolute; inset: 1em; border: 1px solid rgba(247, 231, 168, .55); pointer-events: none; }
+    .shot__no { position: absolute; top: 1.7em; left: 1.8em; padding: .45em .85em; border-radius: 999px; background: rgba(251, 246, 238, .9); font: 500 max(10px, .68em)/1 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--sbn-espresso); }
+    .shot__zoom { position: absolute; z-index: 5; top: 1.5em; right: 2.4em; width: 2.6em; height: 2.6em; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(251, 246, 238, .9); color: var(--sbn-espresso); cursor: zoom-in; transition: transform .25s var(--ease), background-color .25s; }
+    .shot__zoom:hover { transform: scale(1.08); background: var(--sbn-creme); }
+    .shot__zoom svg { width: 1.05em; height: 1.05em; }
+    .shot__cap { display: none; }
+    .shot .folio { color: rgba(251, 246, 238, .85); text-shadow: 0 1px 6px rgba(0, 0, 0, .4); }
+
+    /* Numbered dots on the clothes */
+    .hot {
+      position: absolute; z-index: 4; left: var(--x); top: var(--y);
+      width: 2em; height: 2em; margin: -1em 0 0 -1em; padding: 0; border: 0; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer;
+      background: rgba(251, 246, 238, .94); color: var(--sbn-espresso); font: 600 max(10px, .72em)/1 var(--font-body);
+      box-shadow: 0 0 0 0 rgba(251, 246, 238, .7), 0 4px 12px rgba(0, 0, 0, .3);
+      animation: hot-pulse 2.6s ease-out infinite; transition: scale .3s var(--ease), background-color .25s, color .25s;
+    }
+    .hot:nth-of-type(2n) { animation-delay: .8s; }
+    @keyframes hot-pulse { 70% { box-shadow: 0 0 0 .85em rgba(251, 246, 238, 0), 0 4px 12px rgba(0, 0, 0, .3); } 100% { box-shadow: 0 0 0 0 rgba(251, 246, 238, 0), 0 4px 12px rgba(0, 0, 0, .3); } }
+    .hot:hover, .hot:focus-visible, .hot.is-open, .hot.is-lit { scale: 1.18; background: var(--sbn-rose-deep); color: var(--sbn-creme); }
+    .hot__tip {
+      position: absolute; left: 50%; bottom: calc(100% + .7em); translate: -50% 5px;
+      padding: .55em .9em; border-radius: 999px; white-space: nowrap; pointer-events: none;
+      background: var(--sbn-espresso); color: var(--sbn-creme); font: 500 max(10.5px, .72em)/1 var(--font-body); letter-spacing: .03em;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .5);
+      opacity: 0; transition: opacity .25s, translate .35s var(--ease);
+    }
+    .hot--r .hot__tip { left: auto; right: -.3em; translate: 0 5px; }
+    .hot--l .hot__tip { left: -.3em; translate: 0 5px; }
+    .hot--below .hot__tip { bottom: auto; top: calc(100% + .7em); }
+    .hot:hover .hot__tip, .hot:focus-visible .hot__tip, .hot.is-open .hot__tip, .hot.is-lit .hot__tip { opacity: 1; translate: -50% 0; }
+    .hot--r:is(:hover, :focus-visible, .is-open, .is-lit) .hot__tip, .hot--l:is(:hover, :focus-visible, .is-open, .is-lit) .hot__tip { translate: 0 0; }
+
+    /* ---- Look notes (right-hand pages) ---- */
+    .look__no { margin: 0 !important; font: italic 500 2.3em/1 var(--font-head) !important; color: var(--sbn-rose-gold) !important; }
+    .look__no small { font-size: .55em; margin-right: .15em; }
+    .look .kick { margin-top: .6em; }
+    .look__desc { font-size: .98em; }
+    .look__h { margin-top: 1.4em !important; color: var(--sbn-espresso) !important; }
+    .look__h span { color: var(--ink-soft); letter-spacing: .08em; text-transform: none; font-weight: 400; }
+    .pieces { list-style: none; margin: .6em 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .pieces li { display: flex; align-items: center; gap: .75em; padding: .5em 0; border-bottom: 1px solid var(--line); font-size: .95em; cursor: default; transition: color .25s, padding-left .3s var(--ease); }
+    .pieces__n { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(58, 42, 44, .3); font: 600 max(10px, .7em)/1 var(--font-body); transition: background-color .25s, color .25s, border-color .25s; }
+    .pieces li.is-lit { color: var(--sbn-rose-deep); padding-left: .3em; }
+    .pieces li.is-lit .pieces__n { background: var(--sbn-rose-deep); border-color: var(--sbn-rose-deep); color: var(--sbn-creme); }
+    .note { margin-top: 1.2em !important; padding-left: 1em; border-left: 2px solid var(--sbn-rose-gold); font: italic 500 1.12em/1.35 var(--font-head); color: var(--sbn-espresso) !important; }
+    .note .kick { display: block; margin-bottom: .35em; font-style: normal; }
+    .look__cta { display: flex; flex-wrap: wrap; gap: .6em; margin-top: auto; padding-top: 1.2em; }
+    .look__shop { display: inline-flex; align-items: center; gap: .45em; padding: 0 .4em; font: 500 max(10px, .74em)/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--sbn-rose-deep); background: linear-gradient(currentColor 0 0) .4em 100% / 0 1px no-repeat; transition: background-size .35s var(--ease); }
+    .look__shop:hover { background-size: calc(100% - .8em) 1px; }
+    .look__shop svg { width: .85em; height: .85em; }
+    .look__cta { align-items: center; }
+
+    /* ---- The transformation ---- */
+    .shot--ba .ba { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; }
+    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+    .ba__before { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); filter: grayscale(1) brightness(.88) contrast(.95); }
+    .ba__line { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px; background: var(--gold-foil); pointer-events: none; }
+    .ba__knob { position: absolute; top: 56%; left: var(--pos, 50%); width: 3.4em; height: 3.4em; margin: -1.7em 0 0 -1.7em; border-radius: 50%; background: var(--gold-foil); display: grid; place-items: center; color: var(--sbn-espresso); font-size: 1em; box-shadow: 0 8px 20px rgba(58, 42, 44, .35); pointer-events: none; }
+    .ba__lbl { position: absolute; top: 5.2em; padding: .5em 1em; border-radius: 999px; background: rgba(251, 246, 238, .9); font-size: max(10px, .66em); line-height: 1; pointer-events: none; color: var(--sbn-espresso); }
+    .ba__lbl--b { left: 16%; } .ba__lbl--a { right: 16%; }
+    .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+    .ba__note { position: absolute; left: 1.8em; right: 1.8em; bottom: 3.2em; padding: .7em .9em; border-radius: .7em; background: rgba(251, 246, 238, .92); border: 1px dashed var(--sbn-rose-gold); font-size: max(10.5px, .72em); line-height: 1.4; color: var(--ink-soft); pointer-events: none; }
+    .story .look__desc { font-size: .92em; }
+    .brief { margin: 1.2em 0 0; border-top: 1px solid var(--sbn-espresso); }
+    .brief div { display: grid; grid-template-columns: 7.5em 1fr; gap: .8em; padding: .6em 0; border-bottom: 1px solid var(--line); font-size: .92em; }
+    .brief dt { padding-top: .2em; }
+    .brief dd { margin: 0; }
+
+    /* ---- In her words ---- */
+    .quote { justify-content: center; text-align: center; background: linear-gradient(180deg, transparent, rgba(232, 201, 193, .25)); }
+    .quote__mark { font: 500 8em/0.6 var(--font-head); color: var(--sbn-blush); }
+    .quote blockquote { margin: .1em 0 0; }
+    .quote blockquote p { margin: 0; font: italic 500 2.1em/1.15 var(--font-head); color: var(--sbn-espresso); }
+    .quote blockquote em { color: var(--sbn-rose-gold); }
+    .quote__cite { margin-top: 1.4em !important; font: 500 max(10px, .66em)/1.6 var(--font-body); letter-spacing: .22em; text-transform: uppercase; }
+
+    /* ---- Your look ---- */
+    .finale { justify-content: center; }
+    .finale h2 { font-size: 2.8em; }
+    .finale .look__cta { margin-top: 1.6em; }
+    .finale__again { align-self: flex-start; margin-top: 1.4em; padding: 0; border: 0; background: none; cursor: pointer; font: 500 max(10px, .7em)/1 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+    .finale__again:hover { color: var(--sbn-rose-deep); }
+
+    /* ---- Controls: arrows either side of the book, the rest underneath ---- */
+    .lb__bar { position: relative; width: calc(var(--page-w) * 2); max-width: calc(100% - 32px); height: 40px; margin: 6px auto 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+    .lb__arrow {
+      position: absolute; z-index: 5; top: calc(-14px - var(--page-h) / 2);      /* level with the middle of the book */ translate: 0 -50%;
+      width: 52px; height: 52px; display: grid; place-items: center; padding: 0;
+      border: 1px solid rgba(58, 42, 44, .2); border-radius: 50%; background: var(--sbn-creme); color: var(--sbn-espresso); cursor: pointer;
+      box-shadow: 0 10px 24px -14px rgba(58, 42, 44, .5); transition: background-color .25s, color .25s, opacity .25s, scale .25s var(--ease);
+    }
+    .lb__arrow--prev { right: calc(100% + 34px); }
+    .lb__arrow--next { left: calc(100% + 34px); }
+    .lb__arrow:hover:not(:disabled) { background: var(--sbn-espresso); color: var(--sbn-creme); scale: 1.05; }
+    .lb__arrow:disabled { opacity: .25; cursor: default; }
+    .lb__arrow svg { width: 18px; height: 18px; }
+    .lb__toc { justify-self: start; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: none; cursor: pointer; font: 500 11px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--sbn-espresso); transition: border-color .2s, background-color .2s, opacity .3s; }
+    .lb__toc:hover { border-color: var(--sbn-rose-deep); }
+    .lb__mid { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+    .lb__open { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--sbn-espresso); color: var(--sbn-creme); cursor: pointer; font: 500 15px/1 "Inter", var(--font-body); box-shadow: 0 12px 26px -14px rgba(58, 42, 44, .6); transition: transform .25s var(--ease), background-color .25s; }
+    .lb__open:hover { transform: translateY(-1px); background: #24191b; }
+    .lb__open svg { width: 14px; height: 14px; }
+    .lb__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 500 19px/1.2 var(--font-head); }
+    .lb__progress { width: min(240px, 100%); height: 2px; border-radius: 2px; overflow: hidden; background: rgba(58, 42, 44, .12); }
+    .lb__progress i { display: block; width: 0; height: 100%; background: var(--sbn-rose-gold); transition: width var(--flip-dur) var(--flip-ease); }
+    .lb__fs { justify-self: end; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: none; cursor: pointer; font: 500 11px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--sbn-espresso); transition: border-color .2s; }
+    .lb__fs:hover { border-color: var(--sbn-rose-deep); }
+    .lb__toc { grid-column: 1; } .lb__mid { grid-column: 2; } .lb__fs { grid-column: 3; }
+    .lb__fs[hidden] { display: none; }
+    .lb__fs svg { width: 13px; height: 13px; flex: none; }
+    .lb__fs-out, .lb__fs[aria-pressed="true"] .lb__fs-in { display: none; }
+    .lb__fs[aria-pressed="true"] .lb__fs-out { display: block; }
+    /* closed on the cover: just "Open the lookbook" */
+    .lb.is-closed .lb__toc, .lb.is-closed .lb__label, .lb.is-closed .lb__progress { display: none; }
+    .lb:not(.is-closed) .lb__open { display: none; }
+
+    /* Full screen: the book fills the whole screen */
+    .lb:fullscreen, .lb.is-fs {
+      --page-h: clamp(300px, min(calc(100vh - 84px), calc((100vw - 230px) / 1.5)), 1400px);
+      display: flex; flex-direction: column; justify-content: center; padding: 10px 0; overflow: hidden; background: var(--sbn-creme);
+    }
+    :is(.lb:fullscreen, .lb.is-fs) .lb__bg { inset: 0; }
+    :is(.lb:fullscreen, .lb.is-fs) .lb__ring { top: calc(50% - 22px); }
+
+    /* ---- Phones and small tablets: swipe through the pages one at a time ---- */
+    @media (max-width: 860px) {
+      .lb { --page-w: min(84vw, 430px); --page-h: min(calc(100svh - 190px), calc(var(--page-w) * 1.55)); padding: 0 0 8px; }
+      .lb:fullscreen, .lb.is-fs { --page-h: min(calc(100vh - 110px), calc(var(--page-w) * 1.55)); }
+      .lb__ring { top: calc(90px + var(--page-h) / 2 + 18px); }
+      .lb__stage { display: block; place-items: normal; height: auto; perspective: none; }
+      .book-cam, .book-in, .book-tilt { width: 100%; transform: none !important; }
+      .book-in { animation-name: book-in-m; }
+      @keyframes book-in-m { from { opacity: 0; transform: translateY(30px); } }
+      .book {
+        width: 100%; height: auto; transform: none !important; transition: none;
+        display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+        padding: 18px calc((100vw - var(--page-w)) / 2) 28px; scrollbar-width: none;
+        font-size: clamp(12px, calc(var(--page-h) / 40), 15px); touch-action: auto; user-select: auto; -webkit-user-select: auto;
+      }
+      .book::-webkit-scrollbar { display: none; }
+      .book__case, .book__block, .book__side, .book__foot { display: none; }
+      .leaf { display: contents; }
+      .page {
+        position: relative; inset: auto !important; flex: 0 0 var(--page-w); height: var(--page-h);
+        scroll-snap-align: center; scroll-snap-stop: always;
+        transform: none; backface-visibility: visible; -webkit-backface-visibility: visible;
+        border-radius: 10px !important; box-shadow: 0 26px 40px -24px rgba(58, 42, 44, .55), 0 0 0 1px rgba(58, 42, 44, .05);
+        transform-origin: 50% 50%; will-change: transform;
+      }
+      .page::before { display: none; }
+      .page::after, :is(.shot, .cover, .backcover)::after { background: none; }
+      .cover::after { background: linear-gradient(to right, rgba(0, 0, 0, .45), rgba(255, 255, 255, .08) 2.4%, transparent 6%); }
+      .turn { display: none; }
+      .pg, .page--back .pg { padding: 2.2em 1.9em 2.8em; }
+      .page--back .folio { left: auto; right: 2.2em; }
+      .shot { background: var(--paper); }
+      .shot__frame { position: relative; inset: auto; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 10px 10px 0 0; }
+      .shot--ba .shot__frame { aspect-ratio: 3 / 4; }
+      .shot__cap { display: block; margin: 0; padding: .9em 1.4em 0; font: 500 1.45em/1.1 var(--font-head); }
+      .shot__cap span { display: block; margin-bottom: .3em; font: 500 max(10px, .48em)/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--sbn-rose-deep); }
+      .shot__cap em { font-style: italic; color: var(--sbn-rose-gold); }
+      .shot .folio { color: var(--ink-soft); text-shadow: none; }
+      .shot__zoom { right: 1.8em; }
+      .lb__bar { width: calc(100% - 24px); max-width: none; grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: 8px; margin-top: 0; }
+      .lb__arrow--prev { grid-column: 1; } .lb__toc { grid-column: 2; } .lb__mid { grid-column: 3; } .lb__fs { grid-column: 4; } .lb__arrow--next { grid-column: 5; }
+      .lb__arrow { position: static; translate: none; width: 44px; height: 44px; }
+      .lb__toc { padding: 0 12px; letter-spacing: .1em; }
+      .lb__fs { width: 34px; padding: 0; justify-content: center; }
+      .lb__fs span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .lb__label { font-size: 17px; }
+      .lb.is-closed .lb__toc { display: block; visibility: hidden; }
+    }
+    @media (max-width: 480px) { .lb__fs { display: none !important; } }
+
+    /* Full-size photo */
+    .zoom { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--sbn-creme); }
+    .zoom::backdrop { background: rgba(28, 20, 22, .92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .zoom[open] { display: grid; place-items: center; animation: zoom-in .45s var(--ease); }
+    @keyframes zoom-in { from { opacity: 0; transform: scale(.96); } }
+    .zoom__fig { margin: 0; display: grid; justify-items: center; gap: 14px; }
+    .zoom__fig img { max-width: min(92vw, 720px); max-height: calc(100vh - 110px); width: auto; height: auto; border-radius: 12px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7); }
+    .zoom__cap { font: italic 500 20px/1.3 var(--font-head); }
+    .zoom__close { position: fixed; top: 18px; right: 18px; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(251, 246, 238, .35); border-radius: 50%; background: rgba(251, 246, 238, .08); color: var(--sbn-creme); cursor: pointer; }
+    .zoom__close:hover { background: var(--sbn-creme); color: var(--sbn-espresso); }
+    .zoom__close svg { width: 18px; height: 18px; }
+
+    /* =========================================================
+       4. BAND + FOOTER
+       ========================================================= */
+
+
+    /* =========================================================
+       5. MOTION
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+  <link rel="stylesheet" href="assets/nav.css?v=9" />
+  <link rel="stylesheet" href="assets/footer.css?v=2" />
+  <link rel="stylesheet" href="assets/quiz.css?v=1" />
+  <link rel="stylesheet" href="assets/cta.css?v=1" />
+  <script src="assets/nav.js?v=9" defer></script>
+  <script src="assets/quiz.js?v=1" defer></script>
+</head>
+<body class="has-pill-nav lb-page">
+  <!-- ===================== NAVIGATION (styles: assets/nav.css · behaviour: assets/nav.js) ===================== -->
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="StyledBy.Nom home">
+      <img class="brand__logo" src="images/logo.png?v=3" width="195" height="60" alt="" />
+    </a>
+
+    <a class="nav__home" href="index.html">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3.5l7 5.7"/><path d="M5 8v8.5h10V8"/><path d="M8.6 16.5v-4.2h2.8v4.2"/></svg>
+      <span class="nav__home-label">Home</span>
+    </a>
+
+    <div class="nav__right">
+      <a class="nav__cta" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener" aria-label="Book a consultation">
+        <span>Book<span class="nav__cta-more">&nbsp;a Consult</span></span>
+        <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>
+      </a>
+      <a class="nav__bag" href="shop.html#bag" aria-label="Your bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-count" id="bagCount">0</span></a>
+      <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="xnav" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="lb" id="lookbook" aria-label="Lookbook" data-at="0">
+      <h1 class="sr-only">Lookbook</h1>
+      <div class="lb__bg" aria-hidden="true"><div class="lb__ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" pathLength="220" /><circle class="faint" cx="100" cy="100" r="90" pathLength="300" /></svg></div></div>
+      <div class="lb__stage" id="lbStage" data-pos="front">
+        <div class="book-cam"><div class="book-in"><div class="book-tilt" id="bookTilt">
+  <div class="book" id="book" data-pos="front">
+    <span class="book__case" aria-hidden="true"></span>
+    <span class="book__block" aria-hidden="true"></span>
+    <span class="book__side book__side--r" aria-hidden="true"></span>
+    <span class="book__foot book__foot--r" aria-hidden="true"></span>
+    <span class="book__side book__side--l" aria-hidden="true"></span>
+    <span class="book__foot book__foot--l" aria-hidden="true"></span>
+    <div class="leaf">
+      <div class="page page--front cover" data-label="Cover">
+        <img class="cover__img" src="images/violet-gown.webp" width="480" height="640" alt="" />
+        <span class="cover__shade"></span><span class="cover__frame"></span>
+        <div class="cover__top">
+          <img class="cover__logo" src="images/logo.png?v=3" width="195" height="60" alt="StyledBy.Nom" />
+          <p class="cover__mast">Lookbook</p>
+          <p class="cover__issue">Issue 01 · Pretoria · 2026</p>
+        </div>
+        <div class="cover__lines">
+          <p class="cover__big">Seven looks,<br /><em>styled by Nom.</em></p>
+          <p class="cover__sub">Heritage · Evening · Everyday · Menswear</p>
+        </div>
+        <span class="cover__open" aria-hidden="true">Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></span>
+      </div>
+      <div class="page page--back" data-label="Welcome">
+        <div class="pg intro">
+          <p class="kick">Issue 01 · The lookbook</p>
+          <h2>Welcome to <em>the lookbook.</em></h2>
+          <p>Seven looks, styled in Pretoria: heritage, evening and everyday. Every one of them starts with the person wearing it.</p>
+          <ul class="howto">
+            <li><span class="howto__ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12M2 8h12"/></svg></span><span><b>Turn the pages.</b> Drag a page by its corner, click its edge or use the arrow keys.</span></li>
+            <li><span class="howto__ico" aria-hidden="true">1</span><span><b>Tap the numbers</b> on each photo to see the pieces.</span></li>
+            <li><span class="howto__ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></span><span><b>Look closer.</b> Open any photo full size.</span></li>
+          </ul>
+          <p class="intro__sig">Styled by Nom</p>
+          <span class="folio">02</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="page page--front" data-label="Contents">
+        <div class="pg toc">
+          <p class="kick">Contents</p>
+          <h2>In this <em>issue</em></h2>
+          <div class="toc__chips" role="group" aria-label="Highlight looks by chapter">
+            <button class="toc__chip" type="button" data-f="all" aria-pressed="true">All</button>
+            <button class="toc__chip" type="button" data-f="heritage" aria-pressed="false">Heritage</button>
+            <button class="toc__chip" type="button" data-f="evening" aria-pressed="false">Evening</button>
+            <button class="toc__chip" type="button" data-f="everyday" aria-pressed="false">Everyday</button>
+            <button class="toc__chip" type="button" data-f="menswear" aria-pressed="false">Menswear</button>
+          </div>
+          <ol class="toc__list"><li><button class="toc__item" type="button" data-go="2" data-tags="heritage evening"><span class="toc__no">01</span><span class="toc__t">Print meets column skirt</span><span class="toc__lead"></span><span class="toc__pg">04</span></button></li><li><button class="toc__item" type="button" data-go="3" data-tags="heritage"><span class="toc__no">02</span><span class="toc__t">Red &amp; black beadwork</span><span class="toc__lead"></span><span class="toc__pg">06</span></button></li><li><button class="toc__item" type="button" data-go="4" data-tags="evening"><span class="toc__no">03</span><span class="toc__t">The violet statement gown</span><span class="toc__lead"></span><span class="toc__pg">08</span></button></li><li><button class="toc__item" type="button" data-go="5" data-tags="everyday menswear"><span class="toc__no">04</span><span class="toc__t">Kimono &amp; beret</span><span class="toc__lead"></span><span class="toc__pg">10</span></button></li><li><button class="toc__item" type="button" data-go="6" data-tags="menswear everyday"><span class="toc__no">05</span><span class="toc__t">All-black, done right</span><span class="toc__lead"></span><span class="toc__pg">12</span></button></li><li><button class="toc__item" type="button" data-go="7" data-tags="everyday"><span class="toc__no">06</span><span class="toc__t">Lace-sleeve shirt, elevated</span><span class="toc__lead"></span><span class="toc__pg">14</span></button></li><li><button class="toc__item" type="button" data-go="8" data-tags="evening everyday"><span class="toc__no">07</span><span class="toc__t">Terracotta, draped</span><span class="toc__lead"></span><span class="toc__pg">16</span></button></li><li><button class="toc__item" type="button" data-go="9" data-tags="transformation"><span class="toc__no">08</span><span class="toc__t">The transformation</span><span class="toc__lead"></span><span class="toc__pg">18</span></button></li><li><button class="toc__item" type="button" data-go="10" data-page="20" data-tags="you"><span class="toc__no">—</span><span class="toc__t">Your look</span><span class="toc__lead"></span><span class="toc__pg">21</span></button></li></ol>
+          <span class="folio">03</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+      <div class="page page--back shot" data-look="1" data-label="Look 01 · Print meets column skirt">
+        <div class="shot__frame">
+          <img src="images/print-top-red-skirt.webp" width="480" height="720" alt="Off-shoulder print top with a red column skirt" style="object-position:50% 40%" loading="lazy" />
+          <span class="shot__no">No. 01</span>
+          <button class="shot__zoom" type="button" data-zoom="images/print-top-red-skirt.webp" data-alt="Off-shoulder print top with a red column skirt" data-cap="No. 01 · Print meets column skirt" aria-label="View look 01 larger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
+          <button class="hot" type="button" style="--x:40%;--y:38%" data-spot="1" aria-label="Off-shoulder print top"><span aria-hidden="true">1</span><span class="hot__tip" aria-hidden="true">Off-shoulder print top</span></button>
+          <button class="hot" type="button" style="--x:52%;--y:74%" data-spot="2" aria-label="Red column skirt"><span aria-hidden="true">2</span><span class="hot__tip" aria-hidden="true">Red column skirt</span></button>
+          <button class="hot hot--below" type="button" style="--x:56%;--y:16%" data-spot="3" aria-label="Beaded statement necklace"><span aria-hidden="true">3</span><span class="hot__tip" aria-hidden="true">Beaded statement necklace</span></button>
+        </div>
+        <p class="shot__cap"><span>No. 01</span> Print meets <em>column skirt</em></p>
+        <span class="folio">04</span>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="page page--front" data-look="1" data-label="Look 01 · Print meets column skirt">
+        <div class="pg look">
+          <p class="look__no"><small>No.</small>01</p>
+          <p class="kick">Heritage · Evening</p>
+          <h2>Print meets <em>column skirt</em></h2>
+          <p class="look__desc">A bold African print, balanced by one clean colour. The off-shoulder top carries the drama; the red column skirt keeps the line long and simple.</p>
+          <p class="look__h kick">The pieces <span>· tap the numbers on the photo</span></p>
+          <ol class="pieces"><li data-spot="1"><span class="pieces__n">1</span>Off-shoulder print top</li><li data-spot="2"><span class="pieces__n">2</span>Red column skirt</li><li data-spot="3"><span class="pieces__n">3</span>Beaded statement necklace</li></ol>
+          <p class="note"><span class="kick">Styling note</span>Pull one colour out of the print and wear it from the waist down.</p>
+          <div class="look__cta">
+            <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book this look</a>
+            <a class="look__shop" href="shop.html">Shop the edit <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          </div>
+          <span class="folio">05</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+      <div class="page page--back shot" data-look="2" data-label="Look 02 · Red &amp; black beadwork">
+        <div class="shot__frame">
+          <img src="images/red-beaded-dress.webp" width="480" height="720" alt="Red traditional dress with a black and white beaded collar" style="object-position:50% 30%" loading="lazy" />
+          <span class="shot__no">No. 02</span>
+          <button class="shot__zoom" type="button" data-zoom="images/red-beaded-dress.webp" data-alt="Red traditional dress with a black and white beaded collar" data-cap="No. 02 · Red &amp; black beadwork" aria-label="View look 02 larger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
+          <button class="hot" type="button" style="--x:45%;--y:23%" data-spot="1" aria-label="Beaded collar"><span aria-hidden="true">1</span><span class="hot__tip" aria-hidden="true">Beaded collar</span></button>
+          <button class="hot" type="button" style="--x:52%;--y:62%" data-spot="2" aria-label="Draped red dress"><span aria-hidden="true">2</span><span class="hot__tip" aria-hidden="true">Draped red dress</span></button>
+          <button class="hot hot--r" type="button" style="--x:69%;--y:38%" data-spot="3" aria-label="Black long-sleeve layer"><span aria-hidden="true">3</span><span class="hot__tip" aria-hidden="true">Black long-sleeve layer</span></button>
+        </div>
+        <p class="shot__cap"><span>No. 02</span> Red &amp; black <em>beadwork</em></p>
+        <span class="folio">06</span>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="page page--front" data-look="2" data-label="Look 02 · Red &amp; black beadwork">
+        <div class="pg look">
+          <p class="look__no"><small>No.</small>02</p>
+          <p class="kick">Traditional</p>
+          <h2>Red &amp; black <em>beadwork</em></h2>
+          <p class="look__desc">Traditional red worn with ease: a draped red dress over a black long-sleeve layer, finished with a black-and-white beaded collar.</p>
+          <p class="look__h kick">The pieces <span>· tap the numbers on the photo</span></p>
+          <ol class="pieces"><li data-spot="1"><span class="pieces__n">1</span>Beaded collar</li><li data-spot="2"><span class="pieces__n">2</span>Draped red dress</li><li data-spot="3"><span class="pieces__n">3</span>Black long-sleeve layer</li></ol>
+          <p class="note"><span class="kick">Styling note</span>Let the beadwork lead, and keep everything else to two colours.</p>
+          <div class="look__cta">
+            <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book this look</a>
+            <a class="look__shop" href="shop.html">Shop the edit <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          </div>
+          <span class="folio">07</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+      <div class="page page--back shot" data-look="3" data-label="Look 03 · The violet statement gown">
+        <div class="shot__frame">
+          <img src="images/violet-gown.webp" width="480" height="720" alt="Purple sequinned gown with sculpted satin sleeves and a white clutch" style="object-position:50% 30%" loading="lazy" />
+          <span class="shot__no">No. 03</span>
+          <button class="shot__zoom" type="button" data-zoom="images/violet-gown.webp" data-alt="Purple sequinned gown with sculpted satin sleeves and a white clutch" data-cap="No. 03 · The violet statement gown" aria-label="View look 03 larger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
+          <button class="hot" type="button" style="--x:44%;--y:62%" data-spot="1" aria-label="Sequinned gown with a high slit"><span aria-hidden="true">1</span><span class="hot__tip" aria-hidden="true">Sequinned gown with a high slit</span></button>
+          <button class="hot hot--r" type="button" style="--x:79%;--y:44%" data-spot="2" aria-label="Sculpted satin sleeves"><span aria-hidden="true">2</span><span class="hot__tip" aria-hidden="true">Sculpted satin sleeves</span></button>
+          <button class="hot" type="button" style="--x:42%;--y:40%" data-spot="3" aria-label="White clutch"><span aria-hidden="true">3</span><span class="hot__tip" aria-hidden="true">White clutch</span></button>
+        </div>
+        <p class="shot__cap"><span>No. 03</span> The violet <em>statement gown</em></p>
+        <span class="folio">08</span>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="page page--front" data-look="3" data-label="Look 03 · The violet statement gown">
+        <div class="pg look">
+          <p class="look__no"><small>No.</small>03</p>
+          <p class="kick">Matric dance</p>
+          <h2>The violet <em>statement gown</em></h2>
+          <p class="look__desc">Sequins, a high slit and sculpted satin sleeves: a gown made for the entrance.</p>
+          <p class="look__h kick">The pieces <span>· tap the numbers on the photo</span></p>
+          <ol class="pieces"><li data-spot="1"><span class="pieces__n">1</span>Sequinned gown with a high slit</li><li data-spot="2"><span class="pieces__n">2</span>Sculpted satin sleeves</li><li data-spot="3"><span class="pieces__n">3</span>White clutch</li></ol>
+          <p class="note"><span class="kick">Styling note</span>When the gown is this bold, keep the jewellery quiet.</p>
+          <div class="look__cta">
+            <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book this look</a>
+            <a class="look__shop" href="shop.html">Shop the edit <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          </div>
+          <span class="folio">09</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+      <div class="page page--back shot" data-look="4" data-label="Look 04 · Kimono &amp; beret">
+        <div class="shot__frame">
+          <img src="images/kimono-beret.webp" width="480" height="720" alt="Man in a printed kimono jacket, shirt and tie, wide black trousers and a black beret" style="object-position:50% 30%" loading="lazy" />
+          <span class="shot__no">No. 04</span>
+          <button class="shot__zoom" type="button" data-zoom="images/kimono-beret.webp" data-alt="Man in a printed kimono jacket, shirt and tie, wide black trousers and a black beret" data-cap="No. 04 · Kimono &amp; beret" aria-label="View look 04 larger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
+          <button class="hot" type="button" style="--x:36%;--y:33%" data-spot="1" aria-label="Printed kimono jacket"><span aria-hidden="true">1</span><span class="hot__tip" aria-hidden="true">Printed kimono jacket</span></button>
+          <button class="hot hot--below" type="button" style="--x:52%;--y:11%" data-spot="2" aria-label="Black beret"><span aria-hidden="true">2</span><span class="hot__tip" aria-hidden="true">Black beret</span></button>
+          <button class="hot hot--r" type="button" style="--x:84%;--y:88%" data-spot="3" aria-label="Loafers with white socks"><span aria-hidden="true">3</span><span class="hot__tip" aria-hidden="true">Loafers with white socks</span></button>
+        </div>
+        <p class="shot__cap"><span>No. 04</span> Kimono <em>&amp; beret</em></p>
+        <span class="folio">10</span>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="page page--front" data-look="4" data-label="Look 04 · Kimono &amp; beret">
+        <div class="pg look">
+          <p class="look__no"><small>No.</small>04</p>
+          <p class="kick">Statement</p>
+          <h2>Kimono <em>&amp; beret</em></h2>
+          <p class="look__desc">A printed kimono jacket over a crisp shirt and tie, with wide black trousers, a beret and loafers.</p>
+          <p class="look__h kick">The pieces <span>· tap the numbers on the photo</span></p>
+          <ol class="pieces"><li data-spot="1"><span class="pieces__n">1</span>Printed kimono jacket</li><li data-spot="2"><span class="pieces__n">2</span>Black beret</li><li data-spot="3"><span class="pieces__n">3</span>Loafers with white socks</li></ol>
+          <p class="note"><span class="kick">Styling note</span>One printed piece, everything else in black.</p>
+          <div class="look__cta">
+            <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book this look</a>
+            <a class="look__shop" href="shop.html">Shop the edit <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          </div>
+          <span class="folio">11</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+      <div class="page page--back shot" data-look="5" data-label="Look 05 · All-black, done right">
+        <div class="shot__frame">
+          <img src="images/black-denim-menswear.webp" width="480" height="720" alt="Man in an all-black denim jacket, tee and trousers with a patterned cap and white sneakers" style="object-position:50% 30%" loading="lazy" />
+          <span class="shot__no">No. 05</span>
+          <button class="shot__zoom" type="button" data-zoom="images/black-denim-menswear.webp" data-alt="Man in an all-black denim jacket, tee and trousers with a patterned cap and white sneakers" data-cap="No. 05 · All-black, done right" aria-label="View look 05 larger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
+          <button class="hot hot--l" type="button" style="--x:30%;--y:35%" data-spot="1" aria-label="Black denim jacket"><span aria-hidden="true">1</span><span class="hot__tip" aria-hidden="true">Black denim jacket</span></button>
+          <button class="hot hot--below" type="button" style="--x:51%;--y:5%" data-spot="2" aria-label="Patterned cap"><span aria-hidden="true">2</span><span class="hot__tip" aria-hidden="true">Patterned cap</span></button>
+          <button class="hot" type="button" style="--x:47%;--y:93%" data-spot="3" aria-label="White sneakers"><span aria-hidden="true">3</span><span class="hot__tip" aria-hidden="true">White sneakers</span></button>
+        </div>
+        <p class="shot__cap"><span>No. 05</span> All-black, <em>done right</em></p>
+        <span class="folio">12</span>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="page page--front" data-look="5" data-label="Look 05 · All-black, done right">
+        <div class="pg look">
+          <p class="look__no"><small>No.</small>05</p>
+          <p class="kick">Menswear</p>
+          <h2>All-black, <em>done right</em></h2>
+          <p class="look__desc">A black denim jacket, black tee and relaxed trousers, lifted by a patterned cap and clean white sneakers.</p>
+          <p class="look__h kick">The pieces <span>· tap the numbers on the photo</span></p>
+          <ol class="pieces"><li data-spot="1"><span class="pieces__n">1</span>Black denim jacket</li><li data-spot="2"><span class="pieces__n">2</span>Patterned cap</li><li data-spot="3"><span class="pieces__n">3</span>White sneakers</li></ol>
+          <p class="note"><span class="kick">Styling note</span>All black works when the textures change: denim, cotton, knit.</p>
+          <div class="look__cta">
+            <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book this look</a>
+            <a class="look__shop" href="shop.html">Shop the edit <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          </div>
+          <span class="folio">13</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+      <div class="page page--back shot" data-look="6" data-label="Look 06 · Lace-sleeve shirt, elevated">
+        <div class="shot__frame">
+          <img src="images/lace-sleeve-shirt.webp" width="480" height="720" alt="Woman in a white shirt with broderie sleeves, high-waisted jeans and a white headband" style="object-position:50% 30%" loading="lazy" />
+          <span class="shot__no">No. 06</span>
+          <button class="shot__zoom" type="button" data-zoom="images/lace-sleeve-shirt.webp" data-alt="Woman in a white shirt with broderie sleeves, high-waisted jeans and a white headband" data-cap="No. 06 · Lace-sleeve shirt, elevated" aria-label="View look 06 larger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
+          <button class="hot hot--r" type="button" style="--x:87%;--y:58%" data-spot="1" aria-label="Broderie-sleeve shirt"><span aria-hidden="true">1</span><span class="hot__tip" aria-hidden="true">Broderie-sleeve shirt</span></button>
+          <button class="hot" type="button" style="--x:50%;--y:86%" data-spot="2" aria-label="High-waisted jeans"><span aria-hidden="true">2</span><span class="hot__tip" aria-hidden="true">High-waisted jeans</span></button>
+          <button class="hot hot--below" type="button" style="--x:52%;--y:12%" data-spot="3" aria-label="White headband"><span aria-hidden="true">3</span><span class="hot__tip" aria-hidden="true">White headband</span></button>
+        </div>
+        <p class="shot__cap"><span>No. 06</span> Lace-sleeve shirt, <em>elevated</em></p>
+        <span class="folio">14</span>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="page page--front" data-look="6" data-label="Look 06 · Lace-sleeve shirt, elevated">
+        <div class="pg look">
+          <p class="look__no"><small>No.</small>06</p>
+          <p class="kick">Everyday</p>
+          <h2>Lace-sleeve shirt, <em>elevated</em></h2>
+          <p class="look__desc">A crisp white shirt with broderie sleeves, knotted at the waist over high-waisted jeans. Easy, but finished.</p>
+          <p class="look__h kick">The pieces <span>· tap the numbers on the photo</span></p>
+          <ol class="pieces"><li data-spot="1"><span class="pieces__n">1</span>Broderie-sleeve shirt</li><li data-spot="2"><span class="pieces__n">2</span>High-waisted jeans</li><li data-spot="3"><span class="pieces__n">3</span>White headband</li></ol>
+          <p class="note"><span class="kick">Styling note</span>Knot or tuck your shirt to show your waist. It changes the whole outfit.</p>
+          <div class="look__cta">
+            <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book this look</a>
+            <a class="look__shop" href="shop.html">Shop the edit <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          </div>
+          <span class="folio">15</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+      <div class="page page--back shot" data-look="7" data-label="Look 07 · Terracotta, draped">
+        <div class="shot__frame">
+          <img src="images/terracotta-dress.webp" width="480" height="720" alt="Woman in a draped terracotta dress with a white headwrap" style="object-position:50% 20%" loading="lazy" />
+          <span class="shot__no">No. 07</span>
+          <button class="shot__zoom" type="button" data-zoom="images/terracotta-dress.webp" data-alt="Woman in a draped terracotta dress with a white headwrap" data-cap="No. 07 · Terracotta, draped" aria-label="View look 07 larger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
+          <button class="hot" type="button" style="--x:60%;--y:45%" data-spot="1" aria-label="Draped terracotta dress"><span aria-hidden="true">1</span><span class="hot__tip" aria-hidden="true">Draped terracotta dress</span></button>
+          <button class="hot hot--below" type="button" style="--x:52%;--y:5%" data-spot="2" aria-label="White headwrap"><span aria-hidden="true">2</span><span class="hot__tip" aria-hidden="true">White headwrap</span></button>
+        </div>
+        <p class="shot__cap"><span>No. 07</span> Terracotta, <em>draped</em></p>
+        <span class="folio">16</span>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="page page--front" data-look="7" data-label="Look 07 · Terracotta, draped">
+        <div class="pg look">
+          <p class="look__no"><small>No.</small>07</p>
+          <p class="kick">Everyday · Evening</p>
+          <h2>Terracotta, <em>draped</em></h2>
+          <p class="look__desc">Warm terracotta, draped across the body, with a white headwrap to frame the face.</p>
+          <p class="look__h kick">The pieces <span>· tap the numbers on the photo</span></p>
+          <ol class="pieces"><li data-spot="1"><span class="pieces__n">1</span>Draped terracotta dress</li><li data-spot="2"><span class="pieces__n">2</span>White headwrap</li></ol>
+          <p class="note"><span class="kick">Styling note</span>Draping follows your shape without clinging, so it’s comfortable from day to night.</p>
+          <div class="look__cta">
+            <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book this look</a>
+            <a class="look__shop" href="shop.html">Shop the edit <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          </div>
+          <span class="folio">17</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+      <div class="page page--back shot shot--ba" data-look="8" data-label="The transformation">
+        <div class="shot__frame">
+          <div class="ba" id="ba" style="--pos: 50%">
+            <img src="images/terracotta-dress.webp" width="480" height="825" alt="After: terracotta draped dress with a white headwrap" loading="lazy" />
+            <img class="ba__before" src="images/terracotta-dress.webp" width="480" height="825" alt="" aria-hidden="true" loading="lazy" />
+            <span class="ba__line"></span>
+            <span class="ba__knob" aria-hidden="true">‹ ›</span>
+            <span class="ba__lbl ba__lbl--b label">Before</span>
+            <span class="ba__lbl ba__lbl--a label">After</span>
+            <span class="ba__note">Placeholder: the “before” side will be the client’s real before photo, shared with her written consent.</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" id="baRange" />
+          </div>
+          <span class="shot__no">No. 08</span>
+        </div>
+        <p class="shot__cap"><span>No. 08</span> The <em>transformation</em></p>
+        <span class="folio">18</span>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="page page--front" data-look="8" data-label="The transformation">
+        <div class="pg look story">
+          <p class="look__no"><small>No.</small>08</p>
+          <p class="kick">Transformation · Pretoria East</p>
+          <h2>From <em>hiding</em> to <em>glowing.</em></h2>
+          <p class="look__desc">She owned more clothes than ever, yet reached for the same three pieces every morning. Nom started with a short style quiz, then spent an afternoon in her bedroom: warm earth tones forward, draped shapes in, a statement headwrap to finish. Nothing new was bought until the gaps were clear.</p>
+          <dl class="brief">
+            <div><dt class="kick">The brief</dt><dd>“I have a full wardrobe but feel invisible in everything I wear.”</dd></div>
+            <div><dt class="kick">What we did</dt><dd>Style quiz, then a wardrobe edit at home.</dd></div>
+            <div><dt class="kick">Service</dt><dd><a href="services.html#the-wardrobe-edit">The Wardrobe Edit</a> · 4 hours · At home</dd></div>
+          </dl>
+          <span class="folio">19</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+      <div class="page page--back" data-label="In her words">
+        <div class="pg quote">
+          <span class="quote__mark" aria-hidden="true">“</span>
+          <blockquote><p>I finally get dressed in <em>ten minutes</em> and feel like myself.</p></blockquote>
+          <p class="quote__cite"><span class="tbc">[Client name]</span> · Pretoria East · Placeholder testimonial</p>
+          <span class="folio">20</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="leaf">
+      <div class="page page--front" data-label="Your look">
+        <div class="pg finale">
+          <p class="kick">Your look</p>
+          <h2>Want a look <em>like these?</em></h2>
+          <p>Book a 30-minute call. We’ll start with what you already own, then fill the gaps.</p>
+          <div class="look__cta">
+            <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book a consultation</a>
+            <a class="btn btn--ghost wa-link" href="#" target="_blank" rel="noopener" data-msg="Hi Nom 👋 I saw your lookbook and I'd love a look like these. When do you have availability?">WhatsApp Nom</a>
+          </div>
+          <button class="finale__again" type="button" data-go="0">← Back to the cover</button>
+          <span class="folio">21</span>
+        </div>
+        <span class="turn" aria-hidden="true"></span>
+      </div>
+      <div class="page page--back backcover" data-label="Back cover">
+        <span class="cover__frame"></span>
+        <div class="backcover__in">
+          <img class="cover__logo" src="images/logo.png?v=3" width="195" height="60" alt="StyledBy.Nom" />
+          <p class="backcover__line">Effortless style, styled by Nom.</p>
+          <p class="cover__issue">Issue 01 · Pretoria · 2026</p>
+          <button class="backcover__again" type="button" data-go="0">Read it again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+        </div></div></div>
+      </div>
+
+      <div class="lb__bar">
+        <button class="lb__arrow lb__arrow--prev" id="lbPrev" type="button" aria-label="Previous page" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="lb__toc" type="button" data-go="1" data-page="2">Contents</button>
+        <div class="lb__mid">
+          <button class="lb__open" id="lbOpen" type="button">Open the lookbook <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+          <span class="lb__label" id="lbLabel" aria-live="polite"></span>
+          <span class="lb__progress" aria-hidden="true"><i id="lbProg"></i></span>
+        </div>
+        <button class="lb__fs" id="lbFs" type="button" aria-pressed="false" hidden><svg class="lb__fs-in" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg><svg class="lb__fs-out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg><span>Full screen</span></button>
+        <button class="lb__arrow lb__arrow--next" id="lbNext" type="button" aria-label="Next page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+    </section>
+
+    <p class="placeholder-note">The “before” photo, client story, testimonial and styling notes are placeholders until Nom provides real ones.</p>
+
+    <section class="cta" aria-labelledby="ctaH">
+      <div class="cta__in">
+        <p class="cta__eyebrow">Your look</p>
+        <h2 class="cta__title" id="ctaH">Want a look <span>like these?</span></h2>
+        <p class="cta__sub">Book a 30-minute call. We’ll start with what you already own, then fill the gaps.</p>
+        <div class="cta__btns">
+          <a class="cta__pill" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book a consultation</a>
+          <a class="cta__link wa-link" href="#" target="_blank" rel="noopener" data-msg="Hi Nom 👋 I saw your lookbook and I'd love a look like these. When do you have availability?">WhatsApp Nom <svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot">
+      <p class="foot__sign">Effortless style, styled by Nom.</p>
+      <div class="foot__row">
+        <p>© <span data-year>2026</span> StyledBy.Nom · Pretoria</p>
+        <nav aria-label="Footer">
+          <a href="https://www.instagram.com/styledby.nom/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@styledby_nom" target="_blank" rel="noopener">TikTok</a>
+          <a href="legal.html">Privacy &amp; terms</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script>document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });</script>
+
+  <!-- Full-size photo -->
+  <dialog class="zoom" id="zoom" aria-label="Photo">
+    <figure class="zoom__fig"><img alt="" /><figcaption class="zoom__cap"></figcaption></figure>
+    <button class="zoom__close" type="button" aria-label="Close photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+  </dialog>
+
+  <script>
+  (function () {
+    /* Nom's WhatsApp Business number, 064 709 0955 (international format, no + or spaces) */
+    const WHATSAPP_NUMBER = '27647090955';
+    const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    document.querySelectorAll('.wa-link').forEach(a => { a.href = waLink(a.dataset.msg); });
+
+    /* =========================================================
+       THE LOOKBOOK
+       Book mode (computers): c = how many leaves have been turned.
+         0 = closed on the cover, N = closed on the back cover,
+         anything between = an open spread (left page = back of leaf c-1,
+         right page = front of leaf c).
+       Each leaf has an angle: 0 = lying on the right, 180 = lying on
+       the left. This script moves the leaves itself (not CSS
+       transitions) so the light can follow them: the shade on a lifted
+       page, the shadow it throws on the page below, and the page edges
+       that build up on each side.
+       Pager mode (≤860px): the pages sit in a row you swipe through.
+       ========================================================= */
+    const root = document.documentElement;
+    const lb = document.getElementById('lookbook');
+    const stage = document.getElementById('lbStage');
+    const tilt = document.getElementById('bookTilt');
+    const book = document.getElementById('book');
+    const leaves = [...book.querySelectorAll('.leaf')];
+    const pages = [...book.querySelectorAll('.page')];           // reading order
+    const N = leaves.length;
+    const prevBtn = document.getElementById('lbPrev');
+    const nextBtn = document.getElementById('lbNext');
+    const openBtn = document.getElementById('lbOpen');
+    const label = document.getElementById('lbLabel');
+    const prog = document.getElementById('lbProg');
+    const fsBtn = document.getElementById('lbFs');
+    const zoom = document.getElementById('zoom');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pagerMQ = window.matchMedia('(max-width: 860px)');
+    const DUR = 1000;            // one page turn, ms (keep in step with --flip-dur)
+    const LIFT = 13;             // how far a page lifts when you point at its edge, degrees
+    const RAD = Math.PI / 180;
+    const front = i => leaves[i].querySelector(':scope > .page--front');
+    const back = i => leaves[i].querySelector(':scope > .page--back');
+    const pager = () => pagerMQ.matches;
+
+    let c = 0;          // leaves turned
+
+    // ---------- Moving the leaves ----------
+    const S = leaves.map(() => ({ ang: 0, from: 0, to: 0, t0: 0, dur: 1, run: false, peek: false, drawn: -1, z: 0, done: null }));
+    const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    let raf = 0, zc = 0;
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+    function tween(i, to, dur, delay, done) {
+      const s = S[i];
+      s.from = s.ang; s.to = to; s.peek = false; s.done = done || null;
+      s.dur = reduce.matches ? 0 : Math.max(1, dur);
+      s.t0 = performance.now() + (reduce.matches ? 0 : delay || 0);
+      s.run = true;
+      kick();
+    }
+
+    function frame(now) {
+      raf = 0;
+      let busy = !!(drag && drag.on);
+      S.forEach(s => {
+        if (!s.run) return;
+        busy = true;
+        if (now < s.t0) return;                     // waiting its turn in a riffle
+        const t = s.dur ? Math.min(1, (now - s.t0) / s.dur) : 1;
+        s.ang = s.from + (s.to - s.from) * ease(t);
+        if (t >= 1) { s.run = false; s.ang = s.to; const d = s.done; s.done = null; if (d) d(); }
+      });
+      draw();
+      if (busy) kick();
+    }
+
+    let shaded = new Set();
+    function draw() {
+      const cast = new Set();
+      let left = 0;
+      S.forEach((s, i) => {
+        const leaf = leaves[i];
+        const lifted = s.ang > 0.05 && s.ang < 179.95;
+        if (s.ang !== s.drawn) {
+          s.drawn = s.ang;
+          leaf.style.transform = `rotateY(${(-s.ang).toFixed(3)}deg)`;
+          leaf.style.setProperty('--sh', Math.sin(s.ang * RAD).toFixed(3));
+        }
+        // flat leaves stack in reading order; a lifted one goes on top
+        if (lifted && !s.z) s.z = N + 10 + (++zc);
+        if (!lifted) s.z = 0;
+        leaf.style.zIndex = lifted ? s.z : (s.ang >= 90 ? i + 1 : N - i);
+        if (s.ang >= 90 && i > 0 && i < N - 1) left++;
+        // the shadow it throws on the page underneath
+        if (lifted) {
+          const under = s.ang < 90 ? (i + 1 < N ? front(i + 1) : null) : (i > 0 ? back(i - 1) : null);
+          if (under) {
+            const a = s.ang * RAD;
+            under.style.setProperty('--cx', `${(Math.abs(Math.cos(a)) * 100).toFixed(2)}%`);
+            under.style.setProperty('--cw', `${(10 + Math.sin(a) * 45).toFixed(2)}%`);
+            under.style.setProperty('--co', Math.abs(Math.sin(2 * a)).toFixed(3));
+            cast.add(under);
+          }
+        }
+      });
+      shaded.forEach(p => { if (!cast.has(p)) ['--cx', '--cw', '--co'].forEach(k => p.style.removeProperty(k)); });
+      shaded = cast;
+      // page edges showing on each side (the covers don't count)
+      book.style.setProperty('--sl', left);
+      book.style.setProperty('--sr', N - 2 - left);
+    }
+
+    function go(target) {
+      if (pager()) { goPage(target === 0 ? 0 : 2 * target - 1); return; }
+      target = Math.max(0, Math.min(N, target));
+      if (target === c) return;
+      const dir = target > c ? 1 : -1;
+      const n = Math.abs(target - c);
+      const gap = n > 1 ? Math.min(140, 600 / n) : 0;          // several pages riffle past
+      let k = 0;
+      while (c !== target) {
+        const i = dir > 0 ? c : c - 1;
+        c += dir;
+        tween(i, dir > 0 ? 180 : 0, n > 1 ? DUR * 0.8 : DUR, k++ * gap);
+      }
+      update();
+    }
+
+    // Point at a page's edge (or the closed cover) and it lifts a little
+    function peek(i, on) {
+      const s = S[i];
+      if (pager() || reduce.matches || (drag && drag.on)) return;
+      const base = i < c ? 180 : 0;
+      if (on) {
+        if (s.run || s.ang !== base) return;
+        tween(i, base + (base ? -LIFT : LIFT), 520);
+        s.peek = true;
+      } else if (s.peek) {
+        tween(i, base, 420);
+      }
+    }
+    book.querySelectorAll('.turn, .cover, .backcover').forEach(el => {
+      const i = leaves.indexOf(el.closest('.leaf'));
+      el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') peek(i, true); });
+      el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') peek(i, false); });
+    });
+
+    function spreadLabel() {
+      if (c === 0) return 'Cover';
+      if (c === N) return 'Back cover';
+      const l = back(c - 1).dataset.label, r = front(c).dataset.label;
+      return l === r ? l : `${l} · ${r}`;
+    }
+
+    function update() {
+      if (pager()) { updatePager(); return; }
+      const pos = c === 0 ? 'front' : c === N ? 'back' : 'open';
+      book.dataset.pos = pos; stage.dataset.pos = pos;
+      lb.classList.toggle('is-closed', c === 0);
+      // only the two pages you can see are reachable with Tab and screen readers
+      pages.forEach(p => { p.inert = true; });
+      if (c > 0) back(c - 1).inert = false;
+      if (c < N) front(c).inert = false;
+      prevBtn.disabled = c === 0;
+      nextBtn.disabled = c === N;
+      label.textContent = spreadLabel();
+      prog.style.width = `${(c / N) * 100}%`;
+      closeHots();
+      syncHash(c >= 2 && c <= 8 ? c - 1 : 0);
+      light();
+    }
+
+    // ---------- Drag a page to turn it ----------
+    // The page follows your pointer: the point you grabbed stays under it as the page swings over.
+    let drag = null, justDragged = false;
+    book.addEventListener('pointerdown', e => {
+      if (pager() || e.button !== 0) return;
+      if (e.target.closest('a, button, input, .ba')) return;
+      const r = book.getBoundingClientRect();
+      const spine = r.left + r.width / 2;                              // always the middle of the book's box, open or closed
+      const side = e.clientX >= spine ? 1 : -1;
+      if ((side > 0 && c >= N) || (side < 0 && c <= 0)) return;
+      const i = side > 0 ? c : c - 1;
+      if (S[i].run && !S[i].peek) return;
+      drag = { id: e.pointerId, x0: e.clientX, spine, side, i, on: false,
+               reach: Math.max(Math.abs(e.clientX - spine), r.width * 0.22),   // how far from the spine you grabbed it
+               vx: 0, lx: e.clientX, lt: performance.now() };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0;
+      if (!drag.on) {
+        if (Math.abs(dx) < 6) return;
+        drag.on = true;
+        const s = S[drag.i];
+        s.run = false; s.peek = false; s.done = null;
+        stage.classList.add('is-dragging');
+        closeHots();
+      }
+      const now = performance.now();
+      drag.vx = drag.vx * 0.6 + ((e.clientX - drag.lx) / Math.max(1, now - drag.lt)) * 0.4;
+      drag.lx = e.clientX; drag.lt = now;
+      const d = (e.clientX - drag.spine) / drag.reach;                // 1 = where you grabbed it, -1 = the same spot on the other side
+      const a = Math.acos(Math.max(-1, Math.min(1, drag.side * d))) / RAD;
+      S[drag.i].ang = drag.side > 0 ? a : 180 - a;
+      kick();
+    });
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      if (!d.on) return;
+      justDragged = true; setTimeout(() => { justDragged = false; }, 0);
+      stage.classList.remove('is-dragging');
+      const s = S[d.i];
+      const p = d.side > 0 ? s.ang / 180 : 1 - s.ang / 180;          // 0 = where it started, 1 = turned
+      const flick = -d.side * d.vx;                                    // px/ms in the turning direction
+      const commit = p > 0.5 || (flick > 0.35 && p > 0.04);
+      const target = commit ? (d.side > 0 ? 180 : 0) : (d.side > 0 ? 0 : 180);
+      tween(d.i, target, Math.max(280, DUR * 0.85 * (commit ? 1 - p : p)));
+      if (commit) c += d.side;
+      update();
+    }
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    // Clicks inside the book: page edges and the covers
+    book.addEventListener('click', e => {
+      if (justDragged || pager()) return;
+      const t = e.target.closest('.turn');
+      if (t) { go(c + (t.parentElement.classList.contains('page--front') ? 1 : -1)); return; }
+      if (c === 0 && e.target.closest('.cover')) { go(1); return; }
+      if (c === N && e.target.closest('.backcover') && !e.target.closest('button')) go(N - 1);
+    });
+
+    // ---------- The book tilts towards the mouse, and the gloss moves with the light ----------
+    let mx = 0, my = 0, tiltRaf = 0;
+    function light() {
+      const vis = c === 0 ? [front(0)] : c === N ? [back(N - 1)] : [back(c - 1), front(c)];
+      pages.forEach(p => { if (!vis.includes(p)) p.style.removeProperty('--mx'); });
+      vis.forEach(p => p.style.setProperty('--mx', mx.toFixed(3)));
+    }
+    function applyTilt() {
+      tiltRaf = 0;
+      const k = c === 0 || c === N ? 1 : 0.35;
+      tilt.style.transform = `rotateX(${(-my * 8 * k).toFixed(2)}deg) rotateY(${(mx * 12 * k).toFixed(2)}deg)`;
+      light();
+    }
+    stage.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || (drag && drag.on) || reduce.matches || pager()) return;
+      const r = stage.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5;
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(applyTilt);
+    });
+    stage.addEventListener('pointerleave', () => { mx = 0; my = 0; if (!tiltRaf) tiltRaf = requestAnimationFrame(applyTilt); });
+
+    // ---------- Pager mode (phones) ----------
+    let idx = 0;
+    function pageIndex() {
+      const mid = book.scrollLeft + book.clientWidth / 2;
+      let best = 0, bestD = Infinity;
+      pages.forEach((p, i) => { const d = Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+      return best;
+    }
+    function goPage(i) {
+      i = Math.max(0, Math.min(pages.length - 1, i));
+      const p = pages[i];
+      book.scrollTo({ left: p.offsetLeft - (book.clientWidth - p.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+    function bendPages() {          // pages lean away as they slide, like turning a page
+      if (reduce.matches) return;
+      const mid = book.scrollLeft + book.clientWidth / 2;
+      pages.forEach(p => {
+        const o = Math.max(-1, Math.min(1, (p.offsetLeft + p.offsetWidth / 2 - mid) / (p.offsetWidth + 14)));
+        p.style.transformOrigin = o > 0 ? 'left center' : 'right center';
+        p.style.transform = `perspective(1300px) rotateY(${(-o * 24).toFixed(2)}deg) scale(${(1 - Math.abs(o) * 0.07).toFixed(3)})`;
+      });
+    }
+    function updatePager() {
+      idx = pageIndex();
+      const last = pages.length - 1;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === last;
+      lb.classList.toggle('is-closed', idx === 0);
+      label.textContent = pages[idx].dataset.label;
+      prog.style.width = `${(idx / last) * 100}%`;
+      const look = pages[idx].dataset.look;
+      syncHash(look && +look <= 7 ? +look : 0);
+    }
+    book.addEventListener('scroll', () => {
+      if (!pager()) return;
+      updatePager(); bendPages();
+    }, { passive: true });
+
+    // ---------- Controls ----------
+    prevBtn.addEventListener('click', () => (pager() ? goPage(idx - 1) : go(c - 1)));
+    nextBtn.addEventListener('click', () => (pager() ? goPage(idx + 1) : go(c + 1)));
+    openBtn.addEventListener('click', () => (pager() ? goPage(1) : go(1)));
+    document.addEventListener('click', e => {
+      const g = e.target.closest('[data-go]');
+      if (!g) return;
+      if (pager()) goPage(g.dataset.page ? +g.dataset.page : (+g.dataset.go === 0 ? 0 : 2 * +g.dataset.go - 1));
+      else go(+g.dataset.go);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (root.classList.contains('nav-open') || zoom.open) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      const r = lb.getBoundingClientRect();
+      if (r.bottom < 120 || r.top > innerHeight - 120) return;     // only while the book is on screen
+      if (e.key === 'ArrowRight') { e.preventDefault(); pager() ? goPage(idx + 1) : go(c + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); pager() ? goPage(idx - 1) : go(c - 1); }
+      else if (e.key === 'Escape') closeHots();
+    });
+
+    // Full screen: the book fills the whole screen
+    if (fsBtn && document.fullscreenEnabled && lb.requestFullscreen) {
+      fsBtn.hidden = false;
+      fsBtn.addEventListener('click', () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else lb.requestFullscreen().catch(() => {});
+      });
+      document.addEventListener('fullscreenchange', () => {
+        const on = document.fullscreenElement === lb;
+        lb.classList.toggle('is-fs', on);
+        fsBtn.setAttribute('aria-pressed', String(on));
+        fsBtn.querySelector('span').textContent = on ? 'Exit full screen' : 'Full screen';
+        if (pager()) requestAnimationFrame(() => jumpTo(idx === 0 ? 0 : Math.floor((idx + 1) / 2)));
+      });
+    }
+
+    // Contents: highlight looks by chapter
+    document.querySelectorAll('.toc__chip').forEach(chip => chip.addEventListener('click', () => {
+      document.querySelectorAll('.toc__chip').forEach(b => b.setAttribute('aria-pressed', String(b === chip)));
+      const f = chip.dataset.f;
+      document.querySelectorAll('.toc__item').forEach(it => it.classList.toggle('is-dim', f !== 'all' && !it.dataset.tags.split(' ').includes(f)));
+    }));
+
+    // Numbered dots on the photos, and the matching list of pieces on the facing page
+    const hotsOf = look => [...book.querySelectorAll(`.shot[data-look="${look}"] .hot`)];
+    const piecesOf = look => [...book.querySelectorAll(`.page--front[data-look="${look}"] .pieces li`)];
+    function closeHots() { book.querySelectorAll('.hot.is-open').forEach(h => h.classList.remove('is-open')); }
+    function lightSpot(look, spot, on) {
+      hotsOf(look).forEach(h => h.classList.toggle('is-lit', on && h.dataset.spot === spot));
+      piecesOf(look).forEach(li => li.classList.toggle('is-lit', on && li.dataset.spot === spot));
+    }
+    book.querySelectorAll('.hot').forEach(h => {
+      const look = h.closest('[data-look]').dataset.look;
+      h.addEventListener('click', () => { const open = !h.classList.contains('is-open'); closeHots(); h.classList.toggle('is-open', open); });
+      h.addEventListener('pointerenter', () => lightSpot(look, h.dataset.spot, true));
+      h.addEventListener('pointerleave', () => lightSpot(look, h.dataset.spot, false));
+      h.addEventListener('focus', () => lightSpot(look, h.dataset.spot, true));
+      h.addEventListener('blur', () => lightSpot(look, h.dataset.spot, false));
+    });
+    book.querySelectorAll('.pieces li').forEach(li => {
+      const look = li.closest('[data-look]').dataset.look;
+      li.addEventListener('pointerenter', () => lightSpot(look, li.dataset.spot, true));
+      li.addEventListener('pointerleave', () => lightSpot(look, li.dataset.spot, false));
+    });
+    document.addEventListener('click', e => { if (!e.target.closest('.hot')) closeHots(); });
+
+    // Full-size photo
+    const zImg = zoom.querySelector('img'), zCap = zoom.querySelector('.zoom__cap');
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-zoom]');
+      if (!b) return;
+      zImg.src = b.dataset.zoom; zImg.alt = b.dataset.alt || ''; zCap.textContent = b.dataset.cap || '';
+      zoom.showModal();
+    });
+    zoom.addEventListener('click', e => { if (e.target === zoom || e.target.closest('.zoom__close')) zoom.close(); });
+
+    // Before / after
+    const ba = document.getElementById('ba'), range = document.getElementById('baRange');
+    range.addEventListener('input', () => ba.style.setProperty('--pos', `${range.value}%`));
+
+    // ---------- Links straight to a look: portfolio.html#look-3 ----------
+    function syncHash(look) {
+      const want = look ? `#look-${look}` : '';
+      if (location.hash === want || (!want && !location.hash)) return;
+      history.replaceState(null, '', want || location.pathname + location.search);
+    }
+    function jumpTo(spread) {          // no animation
+      if (pager()) {
+        const p = pages[spread === 0 ? 0 : 2 * spread - 1];
+        book.scrollLeft = p.offsetLeft - (book.clientWidth - p.offsetWidth) / 2;
+        updatePager(); bendPages();
+        return;
+      }
+      stage.classList.add('no-anim');
+      c = spread;
+      S.forEach((s, i) => { s.run = false; s.peek = false; s.done = null; s.ang = i < c ? 180 : 0; });
+      draw(); update();
+      stage.getBoundingClientRect();     // apply before turning animations back on
+      stage.classList.remove('no-anim');
+    }
+
+    // Switching between book and pager (e.g. rotating a tablet) keeps your place
+    pagerMQ.addEventListener('change', () => {
+      if (pager()) {
+        pages.forEach(p => { p.inert = false; });
+        const spread = c;
+        requestAnimationFrame(() => jumpTo(spread));
+      } else {
+        pages.forEach(p => { p.style.transform = ''; p.style.transformOrigin = ''; });
+        jumpTo(idx === 0 ? 0 : Math.floor((idx + 1) / 2));
+      }
+    });
+
+    const m = location.hash.match(/^#look-(\d+)$/);
+    const startAt = m ? Math.min(7, Math.max(1, +m[1])) + 1 : 0;
+    if (pager()) { pages.forEach(p => { p.inert = false; }); jumpTo(startAt); bendPages(); }
+    else jumpTo(startAt);
+  })();
+
+  </script>
+</body>
+</html>

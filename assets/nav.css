@@ -1,0 +1,347 @@
+/* =========================================================
+   NAV — shared by every page
+   - Top of the page: a Home button on the left, the logo in the centre,
+     Book a Consult, the bag and the menu button on the right. The home
+     page leaves out the Home and menu buttons: just the logo and Book a
+     Consult. No background; it scrolls away with the page.
+   - Once you start scrolling the logo stays: it turns into a glowing
+     button fixed at the top centre (.nav-orb). Clicking it, or the menu
+     button, opens the full-screen menu (.xnav): a frosted creme pane
+     with every page, and their photos dealt as a stack of arches.
+   - Add class "has-pill-nav" on <body> so the page starts below the bar
+     (the home page hero leaves its own room for it).
+   The bar's markup lives in each page; the floating button and the
+   full-screen menu are built by assets/nav.js.
+   ========================================================= */
+
+@property --orb-turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+:root {
+  --nav-edge: 24px;                         /* gap between the bar and the screen edge */
+  --nav-height: 60px;
+  --nav-logo: 60px;                         /* logo height in the bar */
+  --nav-orb-logo: 34px;                     /* logo height in the floating button */
+  --nav-ink: #3a2a2c;                       /* espresso: buttons, icons */
+  --nav-muted: #6b5a5c;                     /* links */
+  --nav-accent: #b76e79;                    /* rose gold: current-page dot, glow */
+  --nav-accent-deep: #8c4a55;               /* deep rose: bag count */
+  --nav-paper: #fbf6ee;                     /* creme: Book a Consult fill, floating button */
+  --nav-blush: #e8c9c1;
+  --nav-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --nav-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --nav-display: "General Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;   /* the menu's links */
+  --nav-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-curtain: cubic-bezier(0.7, 0, 0.2, 1);
+}
+@media (max-width: 768px) { :root { --nav-edge: 12px; --nav-height: 56px; --nav-logo: 46px; --nav-orb-logo: 30px; } }
+@media (max-width: 400px) { :root { --nav-logo: 42px; } }
+@media (max-width: 380px) { :root { --nav-logo: 38px; } }
+@media (max-width: 340px) { :root { --nav-logo: 34px; } }
+
+/* Pages with a cream top start below the bar */
+body.has-pill-nav { padding-top: calc(var(--nav-edge) + var(--nav-height) + 14px); }
+
+/* While the full-screen menu is open the page underneath doesn't scroll */
+html.nav-open { overflow: hidden; padding-right: var(--nav-sbw, 0px); }
+
+/* ---------- The bar ---------- */
+.nav {
+  position: absolute; z-index: 50; top: var(--nav-edge); left: var(--nav-edge); right: var(--nav-edge);   /* scrolls away with the page */
+  height: var(--nav-height); padding: 0 28px;
+  display: flex; align-items: center;
+  background: none;
+  font: 400 15px/1.5 var(--nav-ui); color: var(--nav-ink);
+}
+.nav :focus-visible, .nav-orb:focus-visible, .xnav :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+
+/* Logo, centred. When the floating button takes over, the logo here hides
+   (and comes back once the button has shrunk back into it). */
+.brand { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: block; text-decoration: none; transition: visibility 0s linear .5s; }
+.brand__logo { display: block; width: auto; height: var(--nav-logo); }      /* images/logo.png: StyledBy.Nom in espresso, rose-gold crown */
+/* After changing nav.css, nav.js or the logo, bump the ?v= on their links in every page so browsers fetch the new copy. */
+html.nav-floating .brand, html.nav-open .brand { visibility: hidden; transition: none; }
+
+/* Home button (left) */
+.nav__home {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 9px;
+  height: 38px; padding: 0 18px 0 14px; border-radius: 999px;
+  border: 1px solid rgba(58, 42, 44, 0.25); color: var(--nav-ink); font-size: 14px; line-height: 1; text-decoration: none;
+  transition: border-color .25s, background-color .25s;
+}
+.nav__home:hover { border-color: rgba(58, 42, 44, 0.6); background: rgba(58, 42, 44, 0.05); }
+.nav__home svg { width: 17px; height: 17px; flex: none; transition: transform .35s var(--nav-ease); }
+.nav__home:hover svg { transform: translateY(-1px); }
+.nav__home[aria-current]::after {      /* small rose dot: you're on the home page */
+  content: ""; position: absolute; left: 50%; bottom: -9px; width: 4px; height: 4px; margin-left: -2px;
+  border-radius: 50%; background: var(--nav-accent);
+}
+
+/* Right side: Book a Consult and the bag (pages other than home) */
+.nav__right { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.nav__cta {
+  flex: none; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 999px;
+  border: 1px solid rgba(58, 42, 44, 0.45); background: var(--nav-paper);   /* solid, so nothing behind shows through */
+  color: var(--nav-ink); font-size: 14px; line-height: 1; text-decoration: none;
+  transition: background-color .25s, border-color .25s;
+}
+.nav__cta:hover { background: #f3ebe1; border-color: rgba(58, 42, 44, 0.85); }
+.nav__cta .arrow { width: 11px; height: 11px; flex: none; transition: transform .3s var(--nav-ease); }
+.nav__cta:hover .arrow, .nav__cta:focus-visible .arrow { transform: translate(2px, -2px); }
+
+.nav__bag {
+  position: relative; width: 38px; height: 38px; padding: 0;
+  display: grid; place-items: center; flex: none; cursor: pointer;
+  border: 1px solid rgba(58, 42, 44, 0.25); border-radius: 50%; background: none; color: var(--nav-ink);
+  transition: border-color .25s, background-color .25s;
+}
+.nav__bag:hover { border-color: rgba(58, 42, 44, 0.6); background: rgba(58, 42, 44, 0.05); }
+.nav__bag svg { width: 18px; height: 18px; }
+.nav .bag-count {
+  position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--nav-accent-deep); color: var(--nav-paper);
+  font: 600 10.5px/18px var(--nav-ui); text-align: center;
+  transform: scale(0); transition: transform .3s var(--nav-ease);
+}
+.nav .bag-count.has-items { transform: scale(1); }
+.nav .bag-count.bump { animation: nav-bump .4s var(--nav-ease); }
+@keyframes nav-bump { 50% { transform: scale(1.3); } }
+
+/* Menu button (right): opens the full-screen menu with every page */
+.nav__burger {
+  display: grid; place-items: center; flex: none;
+  width: 38px; height: 38px; padding: 0;
+  border: 1px solid rgba(58, 42, 44, 0.25); border-radius: 50%; background: none; cursor: pointer; color: var(--nav-ink);
+  transition: border-color .25s, background-color .25s;
+}
+.nav__burger:hover { border-color: rgba(58, 42, 44, 0.6); background: rgba(58, 42, 44, 0.05); }
+.nav__burger span { position: relative; display: block; width: 16px; height: 1.5px; background: currentColor; }
+.nav__burger span::before, .nav__burger span::after { content: ""; position: absolute; left: 0; width: 16px; height: 1.5px; background: currentColor; }
+.nav__burger span::before { transform: translateY(-5px); }
+.nav__burger span::after { transform: translateY(5px); }
+
+/* On computers (wider than 768px) the menu buttons use words, never the three-line icon:
+   the bar's button reads "Menu", the floating logo button "Menu" / "Close" */
+.nav__burger-word, .nav-orb__word { display: none; }
+@media (min-width: 769px) {
+  .nav__burger { width: auto; padding: 0 18px; border-radius: 999px; font: 400 14px/1 var(--nav-ui); }
+  .nav__burger > span { display: none; }
+  .nav__burger-word { display: inline; font-weight: 400; }
+  .nav-orb__icon { display: none; }
+  .nav-orb__word { display: block; max-width: 0; overflow: hidden; opacity: 0; font: 500 14px/1 var(--nav-ui); white-space: nowrap; transition: max-width .5s var(--nav-ease), opacity .3s; }
+  .nav-orb__word b { font-weight: 500; }
+  .nav-orb__close, html.nav-open .nav-orb__open { display: none; }
+  html.nav-open .nav-orb__close { display: inline; }
+  html.nav-floating .nav-orb__word, html.nav-open .nav-orb__word { max-width: 60px; opacity: 1; }
+}
+
+/* ---------- Bar: responsive ---------- */
+@media (max-width: 1024px) {
+  .nav__right { gap: 14px; }
+}
+@media (max-width: 768px) {      /* Home becomes a round icon button */
+  .nav { padding: 0 14px; }
+  .nav__right { gap: 10px; }
+  .nav__cta { padding: 9px 14px; font-size: 14px; }
+  .nav__home { width: 38px; padding: 0; justify-content: center; }
+  .nav__home-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 600px) {      /* short button: "Book ↗" */
+  .nav__cta-more { display: none; }
+}
+@media (max-width: 480px) {      /* pages with the bag and menu buttons: Book a Consult moves into the menu */
+  .nav:has(.nav__bag, .nav__burger) .nav__cta { display: none; }
+}
+@media (max-width: 400px) {
+  .nav { padding: 0 10px; }
+  .nav__right { gap: 8px; }
+  .nav__home, .nav__bag, .nav__burger { width: 34px; height: 34px; }
+}
+@media (max-width: 340px) {
+  .nav { padding: 0 6px; }
+  .nav__right { gap: 6px; }
+}
+
+/* =========================================================
+   FLOATING LOGO BUTTON
+   Sits exactly over the bar's logo. Scroll a little and it becomes a
+   glowing creme pill that stays at the top centre of the screen.
+   ========================================================= */
+.nav-orb {
+  position: fixed; z-index: 59; left: 50%; top: calc(var(--nav-edge) + var(--nav-height) / 2);
+  translate: -50% -50%;
+  display: flex; align-items: center; gap: 0; padding: 0;
+  border: 0; border-radius: 999px; background: rgba(251, 246, 238, 0); color: var(--nav-ink); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  visibility: hidden;
+  transition: padding .5s var(--nav-ease), gap .5s var(--nav-ease), background-color .5s, box-shadow .5s, scale .35s var(--nav-ease), visibility 0s linear .5s;
+}
+.nav-orb__logo { display: block; width: auto; height: var(--nav-logo); transition: height .5s var(--nav-ease); }
+/* Menu icon: two lines that turn into an × while the menu is open */
+.nav-orb__icon { position: relative; flex: none; width: 0; height: 12px; opacity: 0; transition: width .5s var(--nav-ease), opacity .3s; }
+.nav-orb__icon::before, .nav-orb__icon::after {
+  content: ""; position: absolute; left: 0; width: 16px; height: 1.5px; border-radius: 1px; background: currentColor;
+  transition: transform .45s var(--nav-ease), top .45s var(--nav-ease);
+}
+.nav-orb__icon::before { top: 2px; }
+.nav-orb__icon::after { top: 8.5px; }
+/* Thin light that runs round the edge of the button */
+.nav-orb::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none;
+  background: conic-gradient(from var(--orb-turn), transparent 0 52%, rgba(232, 201, 193, 0.9) 66%, #c9a04a 76%, rgba(183, 110, 121, 0.8) 84%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity .5s;
+  animation: orb-turn 4.5s linear infinite;
+}
+
+html.nav-floating .nav-orb, html.nav-open .nav-orb {
+  visibility: visible; padding: 9px 18px 9px 22px; gap: 14px;
+  background: rgba(251, 246, 238, 0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 14px 34px -12px rgba(58, 42, 44, 0.5), 0 0 0 1px rgba(183, 110, 121, 0.28), 0 0 22px 0 rgba(183, 110, 121, 0.3);
+  transition: padding .5s var(--nav-ease), gap .5s var(--nav-ease), background-color .5s, box-shadow .5s, scale .35s var(--nav-ease), visibility 0s;
+  animation: orb-glow 3.2s ease-in-out .6s infinite alternate;      /* soft rose glow that breathes */
+}
+html.nav-floating .nav-orb__logo, html.nav-open .nav-orb__logo { height: var(--nav-orb-logo); }
+html.nav-floating .nav-orb__icon, html.nav-open .nav-orb__icon { width: 16px; opacity: 1; }
+html.nav-floating .nav-orb::before, html.nav-open .nav-orb::before { opacity: 1; }
+html.nav-floating .nav-orb:hover, html.nav-open .nav-orb:hover { scale: 1.045; }
+html.nav-floating .nav-orb:active, html.nav-open .nav-orb:active { scale: .97; }
+html.nav-open .nav-orb__icon::before { top: 5px; transform: rotate(45deg); }
+html.nav-open .nav-orb__icon::after { top: 5px; transform: rotate(-45deg); }
+@keyframes orb-glow {
+  from { box-shadow: 0 14px 34px -12px rgba(58, 42, 44, 0.5), 0 0 0 1px rgba(183, 110, 121, 0.28), 0 0 22px 0 rgba(183, 110, 121, 0.3); }
+  to   { box-shadow: 0 14px 34px -12px rgba(58, 42, 44, 0.5), 0 0 0 1px rgba(183, 110, 121, 0.45), 0 0 38px 6px rgba(183, 110, 121, 0.45); }
+}
+@keyframes orb-turn { to { --orb-turn: 360deg; } }
+@media (max-width: 768px) { html.nav-floating .nav-orb, html.nav-open .nav-orb { padding: 8px 16px 8px 18px; gap: 12px; } }
+
+/* =========================================================
+   FULL-SCREEN MENU
+   Opens as a circle growing out of the button you pressed: a frosted
+   creme pane over the (blurred) page. Big, bold links on the left. On
+   computers the pages' photos stand on the right as a stack of arches;
+   pointing at a link deals its photo to the front of the stack.
+   ========================================================= */
+.xnav {
+  --x-ink: var(--nav-ink);
+  --x-soft: var(--nav-muted);
+  --x-quiet: #8a7a7c;                       /* links you're not pointing at */
+  position: fixed; inset: 0; z-index: 58;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 24px;
+  padding: calc(var(--nav-edge) + var(--nav-height) + 28px) clamp(24px, 7vw, 112px) 28px;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  color: var(--x-ink);
+  background:
+    radial-gradient(circle at 84% 12%, rgba(232, 201, 193, 0.55), transparent 42%),     /* a soft blush light, top right */
+    rgba(251, 246, 238, 0.94);
+  -webkit-backdrop-filter: blur(40px) saturate(1.4); backdrop-filter: blur(40px) saturate(1.4);
+  font: 400 15px/1.5 var(--nav-display);
+  clip-path: circle(0px at var(--ox, 50%) var(--oy, 54px));
+  visibility: hidden;
+  transition: clip-path .75s var(--nav-curtain), visibility 0s linear .75s;
+}
+.xnav.is-open { clip-path: circle(150vmax at var(--ox, 50%) var(--oy, 54px)); visibility: visible; transition: clip-path .9s var(--nav-curtain), visibility 0s; }
+
+.xnav__main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 6vw; min-height: 0; }
+
+/* Links: big and bold, sized by the screen's width and height so they always fit */
+.xnav__links { display: flex; flex-direction: column; align-items: flex-start; }
+.xnav__link {
+  display: flex; align-items: center; gap: .22em; padding: .03em 0;
+  color: var(--x-ink); text-decoration: none;
+  font: 600 clamp(32px, min(5.2vw, 7.4vh), 76px)/1.1 var(--nav-display); letter-spacing: -0.045em;
+  opacity: 0; transform: translateY(28px); filter: blur(6px);
+  transition: opacity .45s, transform .8s var(--nav-ease), filter .6s;
+}
+.xnav.is-open .xnav__link { opacity: 1; transform: none; filter: none; transition-delay: calc(.25s + var(--i, 0) * 55ms); }
+.xnav__label { display: inline-block; transition: transform .5s var(--nav-ease), color .3s; }
+.xnav__arrow { flex: none; width: .3em; height: .3em; opacity: 0; transform: translateX(-10px); transition: opacity .3s, transform .5s var(--nav-ease); }
+.xnav__link[aria-current] .xnav__label::after {      /* small rose dot after the page you're on */
+  content: ""; display: inline-block; width: .12em; height: .12em; margin-left: .14em; vertical-align: .55em;
+  border-radius: 50%; background: var(--nav-accent);
+}
+/* Pointing at (or tabbing to) a link: the others fade to grey, this one steps forward */
+.xnav.is-pointing .xnav__link:not(.is-active) .xnav__label { color: var(--x-quiet); }
+.xnav.is-pointing .xnav__link.is-active .xnav__label { transform: translateX(10px); }
+.xnav.is-pointing .xnav__link.is-active .xnav__arrow { opacity: 1; transform: translateX(10px); }
+
+/* The photos: a hand of arches. Front card = the link you're on; the next two fan out behind it,
+   and pointing at another link deals its photo round to the front */
+.xnav__preview {
+  --px: 0; --py: 0;
+  justify-self: center; margin: 0;
+  width: min(24vw, 340px, calc((100svh - 300px) / 1.4));
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .7s, transform 1s var(--nav-ease);
+}
+.xnav.is-open .xnav__preview { opacity: 1; transform: none; transition-delay: .35s; }
+.xnav__frame {
+  position: relative; aspect-ratio: 4 / 5; margin-top: 6%;                 /* room for the fanned cards' tips */
+  translate: calc(var(--px) * 14px) calc(var(--py) * 10px);
+  transition: translate .9s var(--nav-ease);
+}
+.xnav__photos { position: absolute; inset: 0; }
+.xnav__photos img {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: 50% 25%;
+  border-radius: 50% 50% 22px 22px / 40% 40% 22px 22px;                    /* an arch: half-circle top */
+  background: #eadfd2;
+  box-shadow: 0 34px 60px -32px rgba(58, 42, 44, 0.6);
+  transform-origin: 50% 100%;                                               /* cards pivot from the bottom, like a hand */
+  transition: transform .85s var(--nav-ease), opacity .6s, filter .6s;
+}
+.xnav__photos img[data-pos="0"] { z-index: 3; transform: none; opacity: 1; }
+.xnav__photos img[data-pos="1"] { z-index: 2; transform: translateX(-16%) rotate(-9deg) scale(.92); opacity: .95; filter: saturate(.8) brightness(.97); }
+.xnav__photos img[data-pos="2"] { z-index: 1; transform: translateX(16%) rotate(9deg) scale(.92); opacity: .95; filter: saturate(.8) brightness(.97); }
+.xnav__photos img[data-pos="x"] { z-index: 0; transform: scale(.86); opacity: 0; }
+.xnav__cap { margin: 24px -24% 0; min-height: 3em; text-align: center; font: 400 16px/1.45 var(--nav-display); word-spacing: .06em; color: var(--x-soft); text-wrap: balance; transition: opacity .3s; }
+.xnav__cap b { display: block; font-weight: 600; letter-spacing: -0.01em; color: var(--x-ink); }
+.xnav__cap.is-swapping { opacity: 0; }
+
+/* Footer row */
+.xnav__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap;
+  padding-top: 20px; border-top: 1px solid rgba(58, 42, 44, 0.12);
+  opacity: 0; transition: opacity .6s;
+}
+.xnav.is-open .xnav__foot { opacity: 1; transition-delay: .55s; }
+.xnav__cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 26px; border-radius: 999px;
+  background: var(--x-ink); color: var(--nav-paper); font: 500 16px/1 var(--nav-display); text-decoration: none;
+  transition: background-color .25s, transform .25s var(--nav-ease);
+}
+.xnav__cta:hover { background: #24191b; transform: translateY(-1px); }
+.xnav__cta svg { width: 11px; height: 11px; transition: transform .3s var(--nav-ease); }
+.xnav__cta:hover svg { transform: translate(2px, -2px); }
+.xnav__social { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; font: 500 14px/1.4 var(--nav-display); word-spacing: .06em; color: var(--x-soft); }
+.xnav__social a { color: var(--x-ink); text-decoration: none; background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--nav-ease); }
+.xnav__social a:hover { background-size: 100% 1px; }
+
+@media (max-width: 860px) {      /* phones and tablets: just the links, each with a chevron */
+  .xnav { padding-top: calc(var(--nav-edge) + var(--nav-height) + 24px); }
+  .xnav__main { grid-template-columns: 1fr; }
+  .xnav__preview { display: none; }
+  .xnav__links { align-items: stretch; }
+  .xnav__link { justify-content: space-between; padding: .08em 0; font-size: clamp(34px, min(10.5vw, 6.6vh), 56px); }
+  .xnav__arrow { opacity: .35; transform: none; }
+  .xnav.is-pointing .xnav__link.is-active .xnav__label { transform: none; }
+  .xnav.is-pointing .xnav__link.is-active .xnav__arrow { transform: none; }
+}
+@media (max-width: 480px) {
+  .xnav__foot { flex-direction: column; align-items: stretch; }
+  .xnav__social { justify-content: center; gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__cta .arrow, .nav .bag-count, .nav-orb, .nav-orb__logo, .nav-orb__icon, .nav-orb__icon::before, .nav-orb__icon::after, .nav-orb__word { transition: none; }
+  .nav-orb, .nav-orb::before { animation: none !important; }
+  .brand { transition: none; }
+  .xnav, .xnav.is-open { clip-path: none; transition: opacity .2s, visibility 0s linear .2s; opacity: 0; }
+  .xnav.is-open { opacity: 1; transition: opacity .2s, visibility 0s; }
+  .xnav__link, .xnav__label, .xnav__arrow, .xnav__preview, .xnav__foot, .xnav__frame, .xnav__photos img { transition: none !important; }
+  .xnav__link, .xnav__preview { transform: none; filter: none; }
+  .xnav__frame { translate: none; }
+  .xnav__link, .xnav__preview, .xnav__foot { opacity: 1; }
+}

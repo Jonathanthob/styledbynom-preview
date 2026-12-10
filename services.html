@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />   <!-- client preview: keep it out of search results -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services — StyledBy.Nom</title>
+  <meta name="description" content="Style Discovery, Occasion & Heritage Styling and The Wardrobe Edit with Nom, a personal stylist in Pretoria." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" />
+  <style>
+    /* =========================================================
+       1. BRAND TOKENS (same as shop.html)
+       ========================================================= */
+    :root {
+      --sbn-rose-gold: #B76E79;
+      --sbn-rose-deep: #8C4A55;
+      --sbn-blush: #E8C9C1;
+      --sbn-creme: #FBF6EE;
+      --sbn-champagne: #F1E6D6;
+      --sbn-espresso: #3A2A2C;
+      --ink-soft: #6B5A5C;
+      --line: rgba(58, 42, 44, 0.14);
+      --rose-sweep: linear-gradient(100deg, #9A5A63 0%, #B76E79 50%, #E3B4AE 100%);
+      --font-head: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Jost", system-ui, sans-serif;
+      --radius-pill: 999px;
+      --radius-card: 14px;
+      --arch: 999px 999px 14px 14px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --wrap: min(1240px, 100% - 48px);
+      /* studio wall colour and a fine plaster grain */
+      --wall: #E9DFD2;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .14 .22 0 0 0 -.07'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    /* =========================================================
+       2. BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+    html.dlg-open { overflow: hidden; }                 /* a service drawer is open */
+    /* clip, not hidden: hidden would turn <body> into a scroll box and unpin the studio */
+    body { margin: 0; background: var(--sbn-creme); color: var(--sbn-espresso); font: 300 17px/28px var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    a { color: var(--sbn-rose-deep); text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--sbn-rose-deep); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: var(--wrap); margin: 0 auto; }
+    .label { font: 500 12px/16px var(--font-body); letter-spacing: 0.15em; text-transform: uppercase; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 26px; border: 0; border-radius: var(--radius-pill); cursor: pointer; font: 500 12px/1 var(--font-body); letter-spacing: 0.15em; text-transform: uppercase; white-space: nowrap; transition: background-color .25s var(--ease), color .25s, border-color .25s, transform .25s var(--ease); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn--primary { background: var(--sbn-rose-deep); color: var(--sbn-creme); }
+    .btn--primary:hover { background: #743B45; }
+    .btn--ghost { border: 1px solid var(--sbn-rose-deep); background: none; color: var(--sbn-rose-deep); }
+    .btn--ghost:hover { background: var(--sbn-rose-deep); color: var(--sbn-creme); }
+
+    /* Drawer buttons and the small note under the studio */
+    .svc__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .placeholder-note { width: var(--wrap); margin: 0 auto; padding: 28px 0 0; font-size: 13px; line-height: 20px; color: var(--ink-soft); text-align: right; }
+
+    /* =========================================================
+       3. THE STUDIO
+       A landing-page title over an empty, softly lit photo studio:
+       the wall curves seamlessly into the floor, and the photos stand
+       alone in a circle on one low round platform. The arrow buttons
+       turn the circle, so the next photo comes forward from the back
+       right; the title above changes to that photo's service.
+       Where each photo stands is worked out in the "Studio" script.
+       ========================================================= */
+    .studio { position: relative; }
+    .studio__stage { position: relative; }
+
+    /* Without JavaScript: the service titles, then the photos in a simple row */
+    .studio__hero { max-width: 760px; margin: 0 auto; padding: 130px 20px 40px; text-align: center; }
+    .ring { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 0 20px 60px; }
+    .ring__item { position: relative; width: 180px; }
+    .ring__disc, .ring__reflect, .ring__shadow, .studio__room, .studio__ctrl { display: none; }
+    .studio__cap + .studio__cap { margin-top: 56px; }
+
+    .ring__photo { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+    .ring__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 2px; box-shadow: 0 34px 50px -34px rgba(42, 30, 26, .55), 0 0 0 1px rgba(42, 30, 26, .06); transition: box-shadow .8s var(--ease); }
+    .ring__photo::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: #EDE6DC; opacity: calc(var(--fog, 0) * .72); pointer-events: none; }   /* soft haze on the photos further back */
+    .ring__item.is-front .ring__photo:hover img { box-shadow: 0 44px 60px -34px rgba(42, 30, 26, .6), 0 0 0 1px rgba(42, 30, 26, .06); }
+    .ring__photo:focus-visible { outline-offset: 8px; border-radius: 3px; }
+
+    /* The title (one per service; the one for the photo in front shows) */
+    .bay__no { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 14px; font: 500 11px/1 var(--font-body); letter-spacing: .3em; text-transform: uppercase; color: var(--sbn-rose-deep); }
+    .bay__no::before, .bay__no::after { content: ""; flex: 0 0 36px; height: 1px; background: currentColor; opacity: .6; }
+    .bay__title { margin: 0; font: 500 clamp(40px, min(8.6vh, 6.4vw), 100px)/1 var(--font-head); letter-spacing: -.02em; }
+    .bay__title em { font-style: italic; color: var(--sbn-rose-gold); }
+    .bay__line { max-width: 34ch; margin: .45em auto 0; font: italic 500 clamp(18px, min(3.4vh, 2.6vw), 30px)/1.3 var(--font-head); }
+    .bay__meta { display: flex; flex-wrap: wrap; justify-content: center; margin: 12px 0 0; font: 500 11px/18px var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+    .bay__meta span:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--sbn-rose-gold); }   /* the dot stays at the end of a line if it wraps */
+    .bay__btn { margin-top: 22px; }
+    .bay__btn svg, .studio__open svg { width: 13px; height: 13px; flex: none; transition: transform .35s var(--ease); }
+    .bay__btn:hover svg, .studio__open:hover svg { transform: translateX(3px); }
+
+    /* ---- With JavaScript: the studio ---- */
+    /* The studio sits in a rounded card with a thin rose-gold line, framed by espresso */
+    .js .studio { --frame: 16px; padding: var(--frame); background: #241A1C; }
+    .js .studio__stage {
+      height: calc(100vh - 2 * var(--frame)); height: calc(100svh - 2 * var(--frame)); min-height: 540px;
+      border-radius: 28px; overflow: hidden; overflow: clip; isolation: isolate;
+      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6);
+    }
+    .js .studio__stage::after {
+      content: ""; position: absolute; inset: 0; z-index: 6; border-radius: inherit; padding: 1.6px; pointer-events: none;
+      background: linear-gradient(135deg, #E9C2B9 0%, #B76E79 22%, #D9B26A 48%, #F4DFB0 62%, #B76E79 82%, #E3B4AE 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+    @media (max-width: 600px) { .js .studio { --frame: 8px; } .js .studio__stage { border-radius: 20px; } }
+    .js .studio__room {
+      display: block; position: absolute; inset: 0;
+      background:
+        radial-gradient(30% 22% at 50% var(--base, 80%), rgba(255, 253, 249, .95), rgba(255, 253, 249, 0) 72%),
+        radial-gradient(60% 55% at 50% 22%, rgba(255, 252, 247, .8), rgba(255, 252, 247, 0) 70%),
+        linear-gradient(180deg, #E6DED3 0%, #EDE7DF 38%, #EEE8E0 var(--cove, 56%), #E4DBCF calc(var(--cove, 56%) + 14%), #EAE2D7 100%);
+    }
+    .js .studio__room::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); }
+
+    /* Calm motion behind everything: soft colour drifting across the wall, a
+       window light that slowly comes and goes, and a few specks of dust
+       floating up through it. Pauses when the studio is off screen. */
+    .studio__air { display: none; }
+    .js .studio__air { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .air__glow { position: absolute; border-radius: 50%; will-change: transform; animation: air-drift var(--d) ease-in-out infinite alternate; }
+    .air__glow--1 { --d: 46s; --tx: 14vmax; --ty: 7vmax; left: -20vmax; top: -18vmax; width: 72vmax; height: 52vmax; background: radial-gradient(closest-side, rgba(232, 201, 193, .6), rgba(232, 201, 193, 0)); }
+    .air__glow--2 { --d: 58s; --tx: -12vmax; --ty: 6vmax; right: -18vmax; top: 0; width: 62vmax; height: 46vmax; background: radial-gradient(closest-side, rgba(244, 222, 178, .55), rgba(244, 222, 178, 0)); animation-delay: -21s; }
+    .air__glow--3 { --d: 52s; --tx: 12vmax; --ty: -5vmax; left: 14vmax; bottom: -18vmax; width: 54vmax; height: 36vmax; background: radial-gradient(closest-side, rgba(183, 110, 121, .16), rgba(183, 110, 121, 0)); animation-delay: -34s; }
+    @keyframes air-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(var(--tx), var(--ty)) scale(1.14); } }
+
+    .air__light {
+      --sun: rgba(255, 252, 245, .62);
+      position: absolute; top: -12%; left: 6%; width: 48%; height: 125%; filter: blur(10px);
+      background: linear-gradient(90deg, transparent 0, var(--sun) 9%, var(--sun) 21%, transparent 29%, transparent 35%, var(--sun) 42%, var(--sun) 58%, transparent 67%);
+      -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .55) 55%, transparent 88%); mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .55) 55%, transparent 88%);
+      transform: skewX(-18deg); animation: air-light 30s ease-in-out infinite alternate;
+    }
+    @keyframes air-light { 0% { transform: skewX(-18deg) translateX(-5%); opacity: .2; } 45% { opacity: .75; } 100% { transform: skewX(-18deg) translateX(7%); opacity: .35; } }
+
+    .air__mote {
+      position: absolute; left: var(--x); bottom: -3%; width: var(--s); height: var(--s); border-radius: 50%; opacity: 0;
+      background: radial-gradient(closest-side, #fff, rgba(236, 210, 160, .55) 60%, rgba(236, 210, 160, 0));
+      animation: air-mote var(--d) linear var(--delay) infinite;
+    }
+    @keyframes air-mote { 0% { transform: translate(0, 0); opacity: 0; } 14%, 80% { opacity: var(--o); } 100% { transform: translate(var(--dx), -92vh); opacity: 0; } }
+    .studio.is-away .studio__air * { animation-play-state: paused; }
+
+    .js .studio__hero { position: absolute; z-index: 5; left: 0; right: 0; top: calc(var(--nav-edge, 24px) + var(--nav-height, 60px) + 2vh - var(--frame)); max-width: none; margin: 0; padding: 0 20px; }
+    .js .studio__caps { display: grid; }
+    .js .studio__cap { scroll-margin-top: calc(var(--nav-edge, 24px) + var(--nav-height, 60px) + 2vh); }   /* a link to a service lands at the top of the studio */
+    .js .studio__cap { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transform: translateY(14px); }
+    .js .studio__cap.is-on { opacity: 1; visibility: visible; transform: none; }
+    .js .is-ready .studio__cap { transition: opacity .45s, transform .6s var(--ease), visibility 0s linear .45s; }
+    .js .is-ready .studio__cap.is-on { transition: opacity .8s .25s, transform 1s .25s var(--ease), visibility 0s; }
+    .js .studio__cap .bay__btn { display: none; }      /* the button under the circle opens the details instead */
+
+    .js .ring { display: block; position: absolute; inset: 0; padding: 0; }
+    .js .ring__item { position: absolute; left: 0; top: 0; width: auto; transform-origin: 50% 100%; will-change: transform; }
+    .js .ring__disc {
+      display: block; position: absolute; border-radius: 50%;
+      background: radial-gradient(62% 62% at 50% 36%, #F9F5EF, #F0E9E0 60%, #E6DDD1);
+      box-shadow: 0 var(--rim, 8px) 0 #DCD1C3, 0 calc(var(--rim, 8px) + 16px) 40px -12px rgba(42, 30, 26, .26), inset 0 1px 0 rgba(255, 255, 255, .8);
+    }
+    .js .ring__reflect {
+      display: block; position: absolute; left: 0; top: 100%; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 2px;
+      transform: scaleY(-1); opacity: calc(.18 * (1 - var(--fog, 0))); pointer-events: none;
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, .7), transparent 32%); mask-image: linear-gradient(to top, rgba(0, 0, 0, .7), transparent 32%);
+    }
+    .js .ring__shadow { display: block; position: absolute; left: -12%; right: -12%; bottom: -12px; height: 24px; background: radial-gradient(closest-side, rgba(42, 30, 26, .32), rgba(42, 30, 26, 0)); pointer-events: none; }
+
+    /* Under the circle: previous, View the details, next */
+    .js .studio__ctrl { display: flex; position: absolute; z-index: 5; left: 50%; bottom: max(18px, 3vh); translate: -50% 0; align-items: center; gap: 16px; }
+    .ctrl { display: grid; place-items: center; flex: none; width: 52px; height: 52px; padding: 0; border: 1px solid rgba(58, 42, 44, .3); border-radius: 50%; background: none; color: var(--sbn-espresso); cursor: pointer; transition: background-color .3s, border-color .3s, color .3s, transform .4s var(--ease); }
+    .ctrl svg { width: 16px; height: 16px; }
+    .ctrl--prev:hover { border-color: var(--sbn-espresso); transform: translateX(-2px); }
+    .ctrl--next { width: 60px; height: 60px; border-color: var(--sbn-espresso); background: var(--sbn-espresso); color: var(--sbn-creme); }
+    .ctrl--next:hover { border-color: var(--sbn-rose-deep); background: var(--sbn-rose-deep); transform: translateX(2px); }
+    @media (max-width: 420px) { .js .studio__ctrl { gap: 10px; } .studio__open { padding: 0 18px; } }
+    @media (max-aspect-ratio: 5/6) { .bay__title { font-size: max(44px, 11.5vw); } }      /* phones: a bigger title */
+
+    /* =========================================================
+       4. SERVICE DRAWERS (one per service, opened from the studio)
+       ========================================================= */
+    .dlg {
+      position: fixed; inset: 0 0 0 auto; width: min(620px, 100%); height: 100%; max-width: none; max-height: none;
+      margin: 0; padding: 0; border: 0; background: var(--sbn-creme); color: var(--sbn-espresso);
+      overflow-y: auto; overscroll-behavior: contain; box-shadow: -40px 0 90px -40px rgba(36, 26, 28, .5);
+    }
+    .dlg[open] { display: flex; flex-direction: column; animation: dlg-in .75s var(--ease) both; }
+    .dlg.is-closing { animation: dlg-out .36s cubic-bezier(.5, 0, .75, 0) both; }
+    .dlg::backdrop { background: rgba(36, 26, 28, .42); }
+    .dlg[open]::backdrop { animation: dlg-fade .6s ease both; }
+    .dlg.is-closing::backdrop { animation: dlg-fade .36s ease reverse both; }
+    @keyframes dlg-in { from { transform: translateX(100%); } }
+    @keyframes dlg-out { to { transform: translateX(100%); } }
+    @keyframes dlg-fade { from { opacity: 0; } }
+
+    .dlg__x { position: fixed; z-index: 3; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgba(251, 246, 238, .92); color: var(--sbn-espresso); cursor: pointer; transition: border-color .25s, transform .4s var(--ease); }
+    .dlg__x:hover { border-color: var(--sbn-espresso); transform: rotate(90deg); }
+    .dlg__x svg { width: 14px; height: 14px; }
+
+    .dlg__view { flex: none; padding: 68px 28px 20px; background-color: var(--wall); background-image: var(--grain); }
+    .dlg__shot { position: relative; height: min(54vh, 540px); }
+    .dlg__shot img { position: absolute; left: 50%; top: 50%; width: auto; height: auto; max-width: 100%; max-height: 100%; translate: -50% -50%; padding: 10px; background: #FBF8F2; box-shadow: 8px 18px 34px -12px rgba(42, 30, 26, .4); opacity: 0; scale: 1.02; transition: opacity .6s var(--ease), scale .9s var(--ease); }
+    .dlg__shot img.is-on { opacity: 1; scale: 1; }
+    .dlg__thumbs { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+    .dlg__thumbs button { width: 46px; height: 58px; padding: 0; border: 1px solid transparent; border-radius: 3px; background: none; cursor: pointer; opacity: .6; transition: opacity .3s, border-color .3s; }
+    .dlg__thumbs button:hover, .dlg__thumbs button[aria-pressed="true"] { opacity: 1; border-color: var(--sbn-espresso); }
+    .dlg__thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; border: 2px solid var(--sbn-creme); border-radius: 2px; }
+
+    .dlg__body { flex: 1 0 auto; padding: 36px 40px 40px; }
+    .dlg .bay__no { margin-bottom: 14px; }
+    .dlg__title { margin: 0; font: 500 clamp(40px, 5vw, 56px)/1 var(--font-head); letter-spacing: -.015em; }
+    .dlg__title em { font-style: italic; color: var(--sbn-rose-gold); }
+    .dlg__line { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--sbn-espresso); font: italic 500 24px/1.25 var(--font-head); }
+    .dlg__desc { margin: 12px 0 0; color: var(--ink-soft); }
+    .dlg__label { margin: 26px 0 0; color: var(--sbn-rose-deep); font-size: 11px; letter-spacing: .22em; }
+    .dlg ul { list-style: none; margin: 10px 0 0; padding: 0; }
+    .dlg li { position: relative; margin: 6px 0; padding-left: 30px; }
+    .dlg li::before { content: ""; position: absolute; left: 0; top: 14px; width: 16px; height: 1px; background: var(--sbn-rose-deep); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tags span { padding: 5px 14px; border-radius: var(--radius-pill); border: 1px solid var(--line); font-size: 13px; line-height: 20px; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; border-radius: var(--radius-card); background: rgba(232, 201, 193, .28); border: 1px solid var(--line); }
+    .facts div { padding: 14px 18px; }
+    .facts div + div { border-left: 1px solid var(--line); }
+    .facts .label { display: block; font-size: 10.5px; color: var(--ink-soft); }
+    .facts b { display: block; margin-top: 6px; font: 500 21px/1.2 var(--font-head); }
+    .facts small { font: 500 10px/1 var(--font-body); letter-spacing: .15em; color: var(--sbn-rose-deep); margin-left: 6px; }
+    .dlg .svc__btns { margin-top: 26px; }
+    .linkbtn { display: inline-block; background: none; border: 0; cursor: pointer; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; margin-top: 16px; padding: 0; }
+    .dlg__nav { display: grid; grid-template-columns: 1fr 1fr; margin-top: 36px; border-top: 1px solid var(--line); }
+    .dlg__nav button { display: grid; gap: 6px; padding: 20px 0 0; border: 0; background: none; cursor: pointer; text-align: left; font: 500 22px/1.15 var(--font-head); color: var(--sbn-espresso); transition: color .25s; }
+    .dlg__nav button + button { text-align: right; }
+    .dlg__nav button:hover { color: var(--sbn-rose-deep); }
+    .dlg__nav small { font: 500 10.5px/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); }
+    @media (max-width: 600px) {
+      .dlg__view { padding: 64px 16px 16px; }
+      .dlg__shot { height: 50vh; }
+      .dlg__body { padding: 28px 22px 32px; }
+      .facts { grid-template-columns: 1fr; }
+      .facts div + div { border-left: 0; border-top: 1px solid var(--line); }
+      .dlg__nav button { font-size: 19px; }
+    }
+
+    /* =========================================================
+       5. MOTION
+       ========================================================= */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+  <link rel="stylesheet" href="assets/nav.css?v=9" />
+  <link rel="stylesheet" href="assets/footer.css?v=2" />
+  <link rel="stylesheet" href="assets/quiz.css?v=1" />
+  <link rel="stylesheet" href="assets/cta.css?v=1" />
+  <script src="assets/nav.js?v=9" defer></script>
+  <script src="assets/quiz.js?v=1" defer></script>
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <!-- ===================== NAVIGATION (styles: assets/nav.css · behaviour: assets/nav.js) ===================== -->
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="StyledBy.Nom home">
+      <img class="brand__logo" src="images/logo.png?v=3" width="195" height="60" alt="" />
+    </a>
+
+    <a class="nav__home" href="index.html">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.2 10 3.5l7 5.7"/><path d="M5 8v8.5h10V8"/><path d="M8.6 16.5v-4.2h2.8v4.2"/></svg>
+      <span class="nav__home-label">Home</span>
+    </a>
+
+    <div class="nav__right">
+      <a class="nav__cta" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener" aria-label="Book a consultation">
+        <span>Book<span class="nav__cta-more">&nbsp;a Consult</span></span>
+        <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>
+      </a>
+      <a class="nav__bag" href="shop.html#bag" aria-label="Your bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-count" id="bagCount">0</span></a>
+      <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="xnav" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== THE STUDIO =====================
+         A landing-page title over an empty studio, where the photos stand
+         alone in a circle on a round platform. The arrows turn the circle
+         (see the "Studio" script) and the title follows the photo in front.
+         "View the details" or the front photo opens that service's drawer. -->
+    <section class="studio" id="studio" aria-label="The studio">
+      <div class="studio__stage">
+        <div class="studio__room" aria-hidden="true"></div>
+        <div class="studio__air" aria-hidden="true">
+          <span class="air__glow air__glow--1"></span><span class="air__glow air__glow--2"></span><span class="air__glow air__glow--3"></span>
+          <span class="air__light"></span>
+          <span class="air__mote" style="--x:3.7%;--s:4.2px;--d:36s;--delay:-28s;--dx:-3vw;--o:0.77"></span>
+          <span class="air__mote" style="--x:10.9%;--s:4.3px;--d:27s;--delay:-3s;--dx:4vw;--o:0.51"></span>
+          <span class="air__mote" style="--x:18.4%;--s:5.2px;--d:23s;--delay:-19s;--dx:5vw;--o:0.71"></span>
+          <span class="air__mote" style="--x:25.9%;--s:3.0px;--d:22s;--delay:-16s;--dx:-2vw;--o:0.46"></span>
+          <span class="air__mote" style="--x:34.6%;--s:4.3px;--d:36s;--delay:-20s;--dx:6vw;--o:0.79"></span>
+          <span class="air__mote" style="--x:39.5%;--s:4.4px;--d:37s;--delay:-0s;--dx:-5vw;--o:0.71"></span>
+          <span class="air__mote" style="--x:45.9%;--s:4.2px;--d:24s;--delay:-22s;--dx:4vw;--o:0.75"></span>
+          <span class="air__mote" style="--x:53.6%;--s:2.6px;--d:25s;--delay:-12s;--dx:-4vw;--o:0.6"></span>
+          <span class="air__mote" style="--x:63.4%;--s:5.0px;--d:22s;--delay:-6s;--dx:-2vw;--o:0.64"></span>
+          <span class="air__mote" style="--x:70.6%;--s:3.7px;--d:24s;--delay:-18s;--dx:-4vw;--o:0.58"></span>
+          <span class="air__mote" style="--x:73.6%;--s:2.5px;--d:35s;--delay:-7s;--dx:-3vw;--o:0.73"></span>
+          <span class="air__mote" style="--x:78.9%;--s:3.9px;--d:37s;--delay:-11s;--dx:-5vw;--o:0.65"></span>
+          <span class="air__mote" style="--x:91.8%;--s:4.8px;--d:35s;--delay:-24s;--dx:-5vw;--o:0.62"></span>
+          <span class="air__mote" style="--x:94.3%;--s:3.3px;--d:31s;--delay:-1s;--dx:-3vw;--o:0.61"></span>
+        </div>
+        <h1 class="sr-only">Services</h1>
+
+        <div class="studio__hero">
+          <div class="studio__caps">
+            <article class="studio__cap" id="style-discovery" data-room="style-discovery" aria-labelledby="h-style-discovery">
+              <p class="bay__no">Service 01 of 03</p>
+              <h2 class="bay__title" id="h-style-discovery">Style <em>Discovery</em></h2>
+              <p class="bay__line">A style that fits your body, your budget and your life.</p>
+              <p class="bay__meta"><span>3 hours</span><span>Studio or online</span></p>
+              <button class="btn btn--ghost bay__btn" type="button" data-open="d-style-discovery">View the details <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+            </article>
+            <article class="studio__cap" id="occasion-heritage-styling" data-room="occasion-heritage-styling" aria-labelledby="h-occasion-heritage-styling">
+              <p class="bay__no">Service 02 of 03</p>
+              <h2 class="bay__title" id="h-occasion-heritage-styling">Occasion &amp; <em>Heritage</em></h2>
+              <p class="bay__line">Dressed for the moment, modern or traditional.</p>
+              <p class="bay__meta"><span>2–4 hours</span><span>Studio or at home</span></p>
+              <button class="btn btn--ghost bay__btn" type="button" data-open="d-occasion-heritage-styling">View the details <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+            </article>
+            <article class="studio__cap" id="the-wardrobe-edit" data-room="the-wardrobe-edit" aria-labelledby="h-the-wardrobe-edit">
+              <p class="bay__no">Service 03 of 03</p>
+              <h2 class="bay__title" id="h-the-wardrobe-edit">The Wardrobe <em>Edit</em></h2>
+              <p class="bay__line">We'll start with what you already own.</p>
+              <p class="bay__meta"><span>4 hours</span><span>At your home</span></p>
+              <button class="btn btn--ghost bay__btn" type="button" data-open="d-the-wardrobe-edit">View the details <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+            </article>
+          </div>
+        </div>
+
+        <div class="ring">
+          <span class="ring__disc" aria-hidden="true"></span>
+          <div class="ring__item" data-room="style-discovery" data-label="Style Discovery">
+            <img class="ring__reflect" src="images/kimono-beret.webp" alt="" />
+            <span class="ring__shadow"></span>
+            <button class="ring__photo" type="button" data-open="d-style-discovery" data-shot="0" aria-label="Style Discovery: printed kimono jacket with a black beret. View the details"><img src="images/kimono-beret.webp" width="480" height="534" alt="" /></button>
+          </div>
+          <div class="ring__item" data-room="style-discovery" data-label="Style Discovery">
+            <img class="ring__reflect" src="images/black-denim-menswear.webp" alt="" />
+            <span class="ring__shadow"></span>
+            <button class="ring__photo" type="button" data-open="d-style-discovery" data-shot="1" aria-label="Style Discovery: all-black denim with a patterned cap. View the details"><img src="images/black-denim-menswear.webp" width="480" height="720" alt="" /></button>
+          </div>
+          <div class="ring__item" data-room="occasion-heritage-styling" data-label="Occasion and Heritage">
+            <img class="ring__reflect" src="images/red-beaded-dress.webp" alt="" />
+            <span class="ring__shadow"></span>
+            <button class="ring__photo" type="button" data-open="d-occasion-heritage-styling" data-shot="0" aria-label="Occasion and Heritage: red traditional dress with a beaded collar. View the details"><img src="images/red-beaded-dress.webp" width="480" height="720" alt="" /></button>
+          </div>
+          <div class="ring__item" data-room="occasion-heritage-styling" data-label="Occasion and Heritage">
+            <img class="ring__reflect" src="images/violet-gown.webp" alt="" />
+            <span class="ring__shadow"></span>
+            <button class="ring__photo" type="button" data-open="d-occasion-heritage-styling" data-shot="1" aria-label="Occasion and Heritage: purple sequinned gown. View the details"><img src="images/violet-gown.webp" width="480" height="640" alt="" /></button>
+          </div>
+          <div class="ring__item" data-room="occasion-heritage-styling" data-label="Occasion and Heritage">
+            <img class="ring__reflect" src="images/print-top-red-skirt.webp" alt="" />
+            <span class="ring__shadow"></span>
+            <button class="ring__photo" type="button" data-open="d-occasion-heritage-styling" data-shot="2" aria-label="Occasion and Heritage: off-shoulder print top with a red skirt. View the details"><img src="images/print-top-red-skirt.webp" width="480" height="720" alt="" /></button>
+          </div>
+          <div class="ring__item" data-room="the-wardrobe-edit" data-label="The Wardrobe Edit">
+            <img class="ring__reflect" src="images/lace-sleeve-shirt.webp" alt="" />
+            <span class="ring__shadow"></span>
+            <button class="ring__photo" type="button" data-open="d-the-wardrobe-edit" data-shot="0" aria-label="The Wardrobe Edit: white shirt with broderie sleeves and jeans. View the details"><img src="images/lace-sleeve-shirt.webp" width="480" height="640" alt="" /></button>
+          </div>
+          <div class="ring__item" data-room="the-wardrobe-edit" data-label="The Wardrobe Edit">
+            <img class="ring__reflect" src="images/terracotta-dress.webp" alt="" />
+            <span class="ring__shadow"></span>
+            <button class="ring__photo" type="button" data-open="d-the-wardrobe-edit" data-shot="1" aria-label="The Wardrobe Edit: draped terracotta dress with a white headwrap. View the details"><img src="images/terracotta-dress.webp" width="480" height="825" alt="" /></button>
+          </div>
+        </div>
+
+        <div class="studio__ctrl">
+          <button class="ctrl ctrl--prev" type="button" data-turn="-1" aria-label="Previous photo"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 7H2M6 3 2 7l4 4"/></svg></button>
+          <button class="btn btn--ghost studio__open" type="button" data-open="d-style-discovery" data-shot="0">View the details <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+          <button class="ctrl ctrl--next" type="button" data-turn="1" aria-label="Next photo"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-say></p>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICE DRAWERS ===================== -->
+    <dialog class="dlg" id="d-style-discovery" aria-labelledby="dh-style-discovery">
+      <button class="dlg__x" type="button" data-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+      <div class="dlg__view">
+        <div class="dlg__shot">
+          <img src="images/kimono-beret.webp" width="480" height="534" alt="Man in a printed kimono jacket, shirt and tie with a black beret" loading="lazy" />
+          <img src="images/black-denim-menswear.webp" width="480" height="720" alt="Man in an all-black denim jacket, tee and trousers with a patterned cap and white sneakers" loading="lazy" />
+        </div>
+        <div class="dlg__thumbs" role="group" aria-label="Photos">
+          <button type="button" data-shot-i="0" aria-label="Photo 1 of 2"><img src="images/kimono-beret.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-shot-i="1" aria-label="Photo 2 of 2"><img src="images/black-denim-menswear.webp" alt="" loading="lazy" /></button>
+        </div>
+      </div>
+      <div class="dlg__body">
+        <p class="bay__no">Service 01 of 03</p>
+        <h2 class="dlg__title" id="dh-style-discovery">Style <em>Discovery</em></h2>
+        <p class="dlg__line">A style that fits your body, your budget and your life.</p>
+        <p class="dlg__desc">Together you and Nom work out which shapes, fabrics and proportions suit you and feel like you, then turn them into a clear, easy guide.</p>
+        <p class="dlg__label label">You'll leave with</p>
+        <ul><li>Your body shape and proportions, explained</li><li>Your style personality, in words and pictures</li><li>A style guide to shop from for future purchases</li></ul>
+        <div class="facts">
+          <div><span class="label">Duration</span><b>3 hours</b></div>
+          <div><span class="label">Where</span><b>Studio or online</b></div>
+          <div><span class="label">From</span><b>R —<small>TO CONFIRM</small></b></div>
+        </div>
+        <div class="svc__btns">
+          <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book a consultation</a>
+          <a class="btn btn--ghost wa-link" href="#" target="_blank" rel="noopener" data-msg="Hi Nom 👋 I found you on your website. I'm interested in Style Discovery. When do you have availability?">WhatsApp Nom</a>
+        </div>
+        <nav class="dlg__nav" aria-label="Other services">
+          <button type="button" data-go="the-wardrobe-edit"><small>← Previous</small>The Wardrobe Edit</button>
+          <button type="button" data-go="occasion-heritage-styling"><small>Next →</small>Occasion &amp; Heritage</button>
+        </nav>
+      </div>
+    </dialog>
+
+    <dialog class="dlg" id="d-occasion-heritage-styling" aria-labelledby="dh-occasion-heritage-styling">
+      <button class="dlg__x" type="button" data-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+      <div class="dlg__view">
+        <div class="dlg__shot">
+          <img src="images/red-beaded-dress.webp" width="480" height="720" alt="Red traditional dress with a black and white beaded collar" loading="lazy" />
+          <img src="images/violet-gown.webp" width="480" height="640" alt="Purple sequinned gown with sculpted satin sleeves and a white clutch" loading="lazy" />
+          <img src="images/print-top-red-skirt.webp" width="480" height="720" alt="Off-shoulder print top with a red column skirt" loading="lazy" />
+        </div>
+        <div class="dlg__thumbs" role="group" aria-label="Photos">
+          <button type="button" data-shot-i="0" aria-label="Photo 1 of 3"><img src="images/red-beaded-dress.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-shot-i="1" aria-label="Photo 2 of 3"><img src="images/violet-gown.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-shot-i="2" aria-label="Photo 3 of 3"><img src="images/print-top-red-skirt.webp" alt="" loading="lazy" /></button>
+        </div>
+      </div>
+      <div class="dlg__body">
+        <p class="bay__no">Service 02 of 03</p>
+        <h2 class="dlg__title" id="dh-occasion-heritage-styling">Occasion &amp; <em>Heritage</em> Styling</h2>
+        <p class="dlg__line">Dressed for the moment, modern or traditional.</p>
+        <p class="dlg__desc">Nom puts together a complete look for a specific event and its dress code, respecting tradition while keeping it current.</p>
+        <p class="dlg__label label">Made for</p>
+        <div class="tags"><span>Umembeso &amp; umabo</span><span>Lobola day</span><span>Traditional weddings</span><span>Heritage Day</span><span>Matric dance</span><span>Evening events</span></div>
+        <p class="dlg__label label">What's included</p>
+        <ul><li>A look designed around the event and its dress code</li><li>Fittings, plus beadwork and accessory styling</li><li>Matching looks for the family, if requested</li></ul>
+        <div class="facts">
+          <div><span class="label">Duration</span><b>2–4 hours</b></div>
+          <div><span class="label">Where</span><b>Studio or at home</b></div>
+          <div><span class="label">From</span><b>R —<small>TO CONFIRM</small></b></div>
+        </div>
+        <div class="svc__btns">
+          <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book a consultation</a>
+          <a class="btn btn--ghost wa-link" href="#" target="_blank" rel="noopener" data-msg="Hi Nom 👋 I found you on your website. I'm interested in Occasion & Heritage Styling for: (event) on (date). Can you help?">WhatsApp Nom</a>
+        </div>
+        <nav class="dlg__nav" aria-label="Other services">
+          <button type="button" data-go="style-discovery"><small>← Previous</small>Style Discovery</button>
+          <button type="button" data-go="the-wardrobe-edit"><small>Next →</small>The Wardrobe Edit</button>
+        </nav>
+      </div>
+    </dialog>
+
+    <dialog class="dlg" id="d-the-wardrobe-edit" aria-labelledby="dh-the-wardrobe-edit">
+      <button class="dlg__x" type="button" data-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+      <div class="dlg__view">
+        <div class="dlg__shot">
+          <img src="images/lace-sleeve-shirt.webp" width="480" height="640" alt="Woman in a white shirt with broderie sleeves, high-waisted jeans and a white headband" loading="lazy" />
+          <img src="images/terracotta-dress.webp" width="480" height="825" alt="Woman in a draped terracotta dress with a white headwrap" loading="lazy" />
+        </div>
+        <div class="dlg__thumbs" role="group" aria-label="Photos">
+          <button type="button" data-shot-i="0" aria-label="Photo 1 of 2"><img src="images/lace-sleeve-shirt.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-shot-i="1" aria-label="Photo 2 of 2"><img src="images/terracotta-dress.webp" alt="" loading="lazy" /></button>
+        </div>
+      </div>
+      <div class="dlg__body">
+        <p class="bay__no">Service 03 of 03</p>
+        <h2 class="dlg__title" id="dh-the-wardrobe-edit">The Wardrobe <em>Edit</em></h2>
+        <p class="dlg__line">We'll start with what you already own.</p>
+        <p class="dlg__desc">Nom goes through your wardrobe with you at home, so you can get dressed in minutes and only buy what's really missing.</p>
+        <p class="dlg__label label">How it works</p>
+        <ul><li>The style quiz beforehand, so Nom knows your style and goals</li><li>A closet audit: what to keep, tailor or let go</li><li>New outfits made from pieces you already own</li><li>A short “missing pieces” list, in order of priority</li></ul>
+        <div class="facts">
+          <div><span class="label">Duration</span><b>4 hours</b></div>
+          <div><span class="label">Where</span><b>At your home</b></div>
+          <div><span class="label">From</span><b>R —<small>TO CONFIRM</small></b></div>
+        </div>
+        <div class="svc__btns">
+          <a class="btn btn--primary" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book a consultation</a>
+          <a class="btn btn--ghost wa-link" href="#" target="_blank" rel="noopener" data-msg="Hi Nom 👋 I found you on your website. I'm interested in The Wardrobe Edit at my home. My suburb: ______. When do you have availability?">WhatsApp Nom</a>
+        </div>
+        <a class="linkbtn" href="#style-quiz" role="button" aria-haspopup="dialog" data-close data-quiz-open>Take the style quiz first →</a>
+        <nav class="dlg__nav" aria-label="Other services">
+          <button type="button" data-go="occasion-heritage-styling"><small>← Previous</small>Occasion &amp; Heritage</button>
+          <button type="button" data-go="style-discovery"><small>Next →</small>Style Discovery</button>
+        </nav>
+      </div>
+    </dialog>
+
+    <p class="placeholder-note">Durations, prices and what’s included are placeholders until confirmed with Nom.</p>
+
+    <section class="cta" aria-labelledby="ctaH">
+      <div class="cta__in">
+        <p class="cta__eyebrow">Contact</p>
+        <h2 class="cta__title" id="ctaH">Not sure which one <span>fits you?</span></h2>
+        <p class="cta__sub">Book a 30-minute call and Nom will help you choose.</p>
+        <div class="cta__btns">
+          <a class="cta__pill" href="https://calendly.com/styledbynom/30min" target="_blank" rel="noopener">Book a consultation</a>
+          <a class="cta__link wa-link" href="#" target="_blank" rel="noopener" data-msg="Hi Nom 👋 I found you on your website. I'm not sure which service is right for me. Can you help?">WhatsApp Nom <svg viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot">
+      <p class="foot__sign">Effortless style, styled by Nom.</p>
+      <div class="foot__row">
+        <p>© <span data-year>2026</span> StyledBy.Nom · Pretoria</p>
+        <nav aria-label="Footer">
+          <a href="https://www.instagram.com/styledby.nom/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@styledby_nom" target="_blank" rel="noopener">TikTok</a>
+          <a href="legal.html">Privacy &amp; terms</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script>document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });</script>
+
+  <script>
+    /* Nom's WhatsApp Business number, 064 709 0955 (international format, no + or spaces) */
+    const WHATSAPP_NUMBER = '27647090955';
+    const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    document.querySelectorAll('.wa-link').forEach(a => { a.href = waLink(a.dataset.msg); });
+
+
+    // Reveal on scroll
+    const els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    } else { els.forEach(el => el.classList.add('in')); }
+
+
+    // ----- The studio: photos standing in a circle, turned with the arrows -----
+    (() => {
+      const studio = document.getElementById('studio');
+      if (!studio) return;
+      const stage = studio.querySelector('.studio__stage');
+      const hero = studio.querySelector('.studio__hero');
+      const ctrl = studio.querySelector('.studio__ctrl');
+      const open = studio.querySelector('.studio__open');
+      const items = [...studio.querySelectorAll('.ring__item')];
+      const disc = studio.querySelector('.ring__disc');
+      const caps = [...studio.querySelectorAll('.studio__cap')];
+      const say = studio.querySelector('[data-say]');
+      const n = items.length;
+      const firstOf = room => items.findIndex(it => it.dataset.room === room);
+      items.forEach(it => {
+        const img = it.querySelector('.ring__photo img');
+        it._r = img.getAttribute('width') / img.getAttribute('height');      // photo shape
+      });
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      const wrap = v => ((v % n) + n) % n;
+      const shortest = d => wrap(d + Math.floor(n / 2)) - Math.floor(n / 2);   // -3..3 steps for 7 photos
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+      let W = 0, H = 0, g = {}, front = -1, told = false;
+      let cur = 0, goal = 0, from = 0, t0 = 0, dur = 0, raf = 0;
+
+      // Fit the circle between the title and the buttons, centred
+      function measure() {
+        W = stage.clientWidth; H = stage.clientHeight;
+        const box = stage.getBoundingClientRect();
+        const top = hero.getBoundingClientRect().bottom - box.top + Math.max(14, H * .03);
+        const bottom = ctrl.getBoundingClientRect().top - box.top - Math.max(10, H * .02);
+        const room = bottom - top, portrait = W < H * 1.2;
+        const h = Math.max(110, Math.min(W * (portrait ? .6 : .2), room / 1.34));   // photo height
+        const Rx = Math.min(W * .46, h * 1.8), Rz = Rx * .62, P = Rx * 2.3;
+        const rise = h * .55;                                                 // how far up the floor the back of the circle is
+        const tall = h * .14 + Math.max(h * 1.14, rise * .95 + h * P / (P + 1.9 * Rz));
+        const base = bottom - h * .14 - Math.max(0, (room - tall) / 2);       // where the front photo stands (circle centred in the space)
+        g = { cx: W / 2, base, h, Rx, Rz, P, rise };
+        items.forEach(it => { it._w = h * it._r; it.style.width = it._w + 'px'; it.style.height = h + 'px'; });
+        // the round platform the photos stand on
+        const rx = Rx * P / (P + Rz) + h * .42, ry = rise / 2 + h * .1;
+        Object.assign(disc.style, { left: g.cx - rx + 'px', top: base - rise / 2 - ry + 'px', width: rx * 2 + 'px', height: ry * 2 + 'px' });
+        disc.style.setProperty('--rim', Math.max(5, h * .025) + 'px');
+        stage.style.setProperty('--base', base + 'px');
+        stage.style.setProperty('--cove', ((base - rise - h * .5) / H * 100).toFixed(1) + '%');
+        place();
+      }
+
+      // Stand every photo on the circle. Photo i is (i - cur) places round from
+      // the front: positive is to the right and further back.
+      function place() {
+        items.forEach((it, i) => {
+          let rel = wrap(i - cur);
+          if (rel > n / 2) rel -= n;
+          const a = rel / n * Math.PI * 2;
+          const depth = g.Rz * (1 - Math.cos(a));                              // 0 at the front, 2 x Rz at the back
+          const s = g.P / (g.P + depth) * (1 + .14 * Math.max(0, 1 - Math.abs(rel)));   // smaller further away; the front photo a little larger
+          const back = depth / (2 * g.Rz);
+          const x = g.cx + g.Rx * Math.sin(a) * s;
+          const y = g.base - g.rise * back;                                    // further back stands higher up the floor
+          it.style.transform = `translate3d(${(x - it._w / 2).toFixed(1)}px, ${(y - g.h).toFixed(1)}px, 0) perspective(1400px) rotateY(${(a * 23).toFixed(2)}deg) scale(${s.toFixed(4)})`;
+          it.style.zIndex = 100 - Math.round(back * 90);
+          it.style.setProperty('--fog', back.toFixed(3));
+        });
+        const f = wrap(Math.round(cur));
+        if (f !== front) setFront(f);
+      }
+
+      function setFront(f) {
+        front = f;
+        const room = items[f].dataset.room;
+        caps.forEach(c => c.classList.toggle('is-on', c.dataset.room === room));
+        items.forEach((it, i) => {
+          it.classList.toggle('is-front', i === f);
+          it.setAttribute('aria-hidden', String(i !== f));
+          it.querySelector('.ring__photo').tabIndex = i === f ? 0 : -1;
+        });
+        // "View the details" opens this service on the photo in front
+        open.dataset.open = 'd-' + room;
+        open.dataset.shot = items.slice(0, f).filter(it => it.dataset.room === room).length;
+        open.setAttribute('aria-label', 'View the details: ' + items[f].dataset.label);
+        if (told) say.textContent = `Photo ${f + 1} of ${n}: ${items[f].dataset.label}`;
+      }
+
+      // Turn smoothly from where the circle is now to `goal`
+      function animate() {
+        told = true;
+        if (!motion.matches) { cur = goal; place(); return; }
+        from = cur; t0 = performance.now(); dur = Math.min(1900, 950 + 260 * Math.abs(goal - cur));
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+      function tick(now) {
+        raf = 0;
+        const p = Math.min(1, Math.max(0, (now - t0) / dur));
+        cur = from + (goal - from) * ease(p);
+        place();
+        if (p < 1) raf = requestAnimationFrame(tick);
+      }
+      const turn = d => { goal = Math.round(goal) + d; animate(); };           // the circle keeps going round
+      const show = i => { goal = Math.round(goal) + shortest(i - wrap(Math.round(goal))); animate(); };
+
+      studio.querySelectorAll('[data-turn]').forEach(b => b.addEventListener('click', () => turn(+b.dataset.turn)));
+      // A photo that isn't in front comes to the front instead of opening
+      studio.querySelector('.ring').addEventListener('click', e => {
+        const it = e.target.closest('.ring__item');
+        if (!it || items.indexOf(it) === front) return;
+        e.stopPropagation();
+        show(items.indexOf(it));
+      }, true);
+      stage.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        turn(e.key === 'ArrowRight' ? 1 : -1);
+      });
+      // Links to a service (#the-wardrobe-edit, the quiz result on any page) and a drawer's previous / next
+      // (turn to the service and bring the studio to the top of the screen)
+      const toRoom = (room, how) => {
+        const i = firstOf(room);
+        if (i < 0) return false;
+        show(i);
+        if (how) studio.scrollIntoView({ block: 'start', behavior: how });
+        return true;
+      };
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a || !toRoom(decodeURIComponent(a.hash.slice(1)), 'smooth')) return;
+        e.preventDefault();
+        if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+      });
+      addEventListener('popstate', () => toRoom(decodeURIComponent(location.hash.slice(1)), 'smooth'));
+      document.addEventListener('studio:show', e => toRoom(e.detail));
+
+      // Arriving with services.html#the-wardrobe-edit: start on that service
+      const start = firstOf(decodeURIComponent(location.hash.slice(1)));
+      if (start > -1) cur = goal = start;
+
+      // The background motion rests while the studio is off screen
+      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => studio.classList.toggle('is-away', !e.isIntersecting)).observe(stage);
+
+      let wait = 0;
+      addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(measure, 150); });
+      addEventListener('load', measure);
+      if (document.fonts) document.fonts.ready.then(measure);                // the title's height decides the circle's size
+      measure();
+      requestAnimationFrame(() => requestAnimationFrame(() => studio.classList.add('is-ready')));   // titles slide only after the first one is up
+    })();
+
+    // ----- Service drawers -----
+    (() => {
+      const root = document.documentElement;
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      let from = null;                                          // what opened the drawer, to return focus to
+      const pick = (d, n) => {
+        d.querySelectorAll('.dlg__shot img').forEach((img, k) => img.classList.toggle('is-on', k === n));
+        d.querySelectorAll('.dlg__thumbs button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === n)));
+      };
+      function open(id, n, opener) {
+        const d = document.getElementById(id);
+        if (!d || d.open) return;
+        from = opener || null;
+        pick(d, n || 0);
+        root.classList.add('dlg-open');
+        d.showModal();
+        d.scrollTop = 0;
+      }
+      // back: return focus to whatever opened the drawer (not when going on to another service or a link)
+      function shut(d, now, back = true) {
+        if (!d.open || d.classList.contains('is-closing')) return;
+        root.classList.remove('dlg-open');
+        const done = () => {
+          d.classList.remove('is-closing');
+          d.close();
+          if (back && from && from.isConnected) from.focus({ preventScroll: true });
+          if (back) from = null;
+        };
+        if (now || still.matches) return done();
+        d.classList.add('is-closing');
+        setTimeout(done, 360);
+      }
+      document.addEventListener('click', e => {
+        const o = e.target.closest('[data-open]');
+        if (o) open(o.dataset.open, +o.dataset.shot || 0, o);
+      });
+      document.querySelectorAll('dialog.dlg').forEach(d => {
+        d.addEventListener('cancel', e => { if (e.cancelable) { e.preventDefault(); shut(d); } });   // Esc slides it away too
+        d.addEventListener('close', () => {                                       // however it closed, unlock the page
+          d.classList.remove('is-closing');
+          if (!document.querySelector('dialog.dlg[open]')) root.classList.remove('dlg-open');
+        });
+        d.addEventListener('click', e => {
+          if (e.target === d) return shut(d);                                     // click on the dimmed page
+          const t = e.target.closest('[data-shot-i], [data-close], [data-go]');
+          if (!t) return;
+          if (t.dataset.shotI) pick(d, +t.dataset.shotI);
+          else if (t.dataset.go) {
+            // previous / next service: turn the studio to it behind the drawer and open its details
+            const room = t.dataset.go;
+            shut(d, true, false);
+            document.dispatchEvent(new CustomEvent('studio:show', { detail: room }));
+            open('d-' + room, 0, document.querySelector('.studio__open'));
+          } else {
+            const link = t.tagName === 'A';                                       // a link elsewhere on the page: let it scroll there
+            if (link) from = null;
+            shut(d, link, !link);
+          }
+        });
+      });
+    })();
+
+  </script>
+</body>
+</html>

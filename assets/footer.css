@@ -1,0 +1,28 @@
+/* =========================================================
+   StyledBy.Nom — the site footer, shared by every page.
+   Quiet and simple: the signature line between two hairlines,
+   then the copyright on the left and the links on the right.
+   Markup: <footer class="site-foot"><div class="foot">…</div></footer>
+   ========================================================= */
+.site-foot {
+  --sf-ink: var(--sbn-espresso, #3A2A2C);
+  --sf-soft: var(--ink-soft, #6B5A5C);
+  --sf-line: var(--line, rgba(58, 42, 44, 0.14));
+  --sf-font: "General Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 24px 0 calc(96px + env(safe-area-inset-bottom));   /* keeps the links clear of the floating Style quiz button */
+}
+.site-foot .foot {
+  width: var(--wrap, min(1240px, 100% - 48px)); margin: 0 auto;
+  font: 400 13px/1.5 var(--sf-font); letter-spacing: 0; word-spacing: .06em; color: var(--sf-soft);
+}
+.site-foot .foot__sign {
+  margin: 0; padding: 18px 0; border-top: 1px solid var(--sf-line); border-bottom: 1px solid var(--sf-line);
+  font: 500 14px/1.4 var(--sf-font); color: var(--sf-ink);
+}
+.site-foot .foot__row { display: flex; justify-content: space-between; align-items: center; gap: 10px 24px; flex-wrap: wrap; padding-top: 16px; }
+.site-foot .foot__row p { margin: 0; }
+.site-foot nav { display: flex; flex-wrap: wrap; }
+.site-foot nav a { padding: 0 12px; border-left: 1px solid var(--sf-line); color: var(--sf-soft); text-decoration: none; }
+.site-foot nav a:first-child { padding-left: 0; border-left: 0; }
+.site-foot nav a:hover { color: var(--sf-ink); text-decoration: underline; text-underline-offset: 3px; }
+.site-foot nav a:focus-visible { outline: 2px solid var(--sf-ink); outline-offset: 3px; border-radius: 4px; }
